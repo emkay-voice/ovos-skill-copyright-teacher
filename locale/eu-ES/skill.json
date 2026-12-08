@@ -8,6 +8,11 @@
  "name": "Egile eskubideen irakaslea",
  "description": "Egile eskubideen, lizentzien eta software librearen irakasle pazientea: norena den egiten duzuna, erabil dezakezun, domeinu publikoa, Creative Commons, doakoa ala librea – eta erantzun bakoitzak non balio duen esaten du.",
  "examples": [
+  "Irakatsi iezadazu egile eskubideak.",
+  "Lau askatasunak irakatsiko al didazu?",
+  "Azaldu iezadazu copyleft ala permisiboa berriro.",
+  "Eskola ordua da!",
+  "Zer ikasiko dugu gaur?",
   "Irakatsi egile eskubideak",
   "Zer da domeinu publikoa?",
   "Zenbat irauten dute egile eskubideek?",

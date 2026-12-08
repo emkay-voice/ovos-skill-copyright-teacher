@@ -8,7 +8,11 @@
  "name": "Professeur de droit d'auteur",
  "description": "Un professeur patient du droit d'auteur, des licences et du logiciel libre : à qui appartient ce qu'on fait, puis-je l'utiliser, domaine public, Creative Commons, gratuit ou libre – et chaque réponse dit où elle s'applique.",
  "examples": [
-  "Apprends-moi le droit d'auteur",
+  "Apprends-moi le droit d'auteur.",
+  "Tu peux m'apprendre les quatre libertés ?",
+  "Explique-moi encore copyleft ou permissive.",
+  "C'est l'heure de l'école !",
+  "Qu'est-ce qu'on apprend aujourd'hui ?",
   "C'est quoi le domaine public ?",
   "Combien de temps dure le droit d'auteur ?",
   "C'est quoi le copyleft ?",

@@ -8,7 +8,11 @@
  "name": "Professor de direitos de autor",
  "description": "Um professor paciente de direitos de autor, licenças e software livre: de quem é o que fazes, posso usar, domínio público, Creative Commons, grátis ou livre – e cada resposta diz onde vale.",
  "examples": [
-  "Ensina-me direitos de autor",
+  "Ensina-me direitos de autor.",
+  "Podes ensinar-me as quatro liberdades?",
+  "Explica-me copyleft ou permissiva outra vez.",
+  "É hora da escola!",
+  "O que vamos aprender hoje?",
   "O que é o domínio público?",
   "Quanto tempo duram os direitos de autor?",
   "O que é o copyleft?",
