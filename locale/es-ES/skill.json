@@ -1,0 +1,29 @@
+{
+ "skill_id": "ovos-skill-copyright-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-copyright-teacher",
+ "package_name": "ovos-skill-copyright-teacher",
+ "pip_spec": "ovos-skill-copyright-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Profesor de derechos de autor",
+ "description": "Un profesor paciente de derechos de autor, licencias y software libre: de quién es lo que haces, puedo usarlo, dominio público, Creative Commons, gratis o libre – y cada respuesta dice dónde vale.",
+ "examples": [
+  "Enséñame derechos de autor",
+  "¿Qué es el dominio público?",
+  "¿Cuánto duran los derechos de autor?",
+  "¿Qué es el copyleft?",
+  "¿De qué estás hecho?"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "copyright",
+  "licenses",
+  "creative-commons",
+  "public-domain",
+  "free-software",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-copyright-teacher/main/icon.png"
+}

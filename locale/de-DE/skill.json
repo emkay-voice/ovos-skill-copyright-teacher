@@ -1,0 +1,29 @@
+{
+ "skill_id": "ovos-skill-copyright-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-copyright-teacher",
+ "package_name": "ovos-skill-copyright-teacher",
+ "pip_spec": "ovos-skill-copyright-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Urheberrechtslehrer",
+ "description": "Ein geduldiger Lehrer für Urheberrecht, Lizenzen und freie Software: wem gehört, was man macht, darf ich es verwenden, gemeinfrei, Creative Commons und kostenlos oder frei – und jede Antwort sagt, wo sie gilt.",
+ "examples": [
+  "Bring mir etwas über Urheberrecht bei",
+  "Was ist gemeinfrei?",
+  "Wie lange gilt das Urheberrecht?",
+  "Was ist Copyleft?",
+  "Woraus bist du gemacht?"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "copyright",
+  "licenses",
+  "creative-commons",
+  "public-domain",
+  "free-software",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-copyright-teacher/main/icon.png"
+}

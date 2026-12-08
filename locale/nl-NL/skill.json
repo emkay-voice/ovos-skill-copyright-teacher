@@ -1,0 +1,29 @@
+{
+ "skill_id": "ovos-skill-copyright-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-copyright-teacher",
+ "package_name": "ovos-skill-copyright-teacher",
+ "pip_spec": "ovos-skill-copyright-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Auteursrechtleraar",
+ "description": "Een geduldige leraar in auteursrecht, licenties en vrije software: van wie is wat je maakt, mag ik het gebruiken, publiek domein, Creative Commons en gratis of vrij – en elk antwoord zegt waar het geldt.",
+ "examples": [
+  "Leer me iets over auteursrecht",
+  "Wat is het publieke domein?",
+  "Hoe lang duurt het auteursrecht?",
+  "Wat is copyleft?",
+  "Waar ben je van gemaakt?"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "copyright",
+  "licenses",
+  "creative-commons",
+  "public-domain",
+  "free-software",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-copyright-teacher/main/icon.png"
+}

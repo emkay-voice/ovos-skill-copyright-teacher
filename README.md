@@ -142,8 +142,17 @@ location.
 
 ## Languages
 
-Danish and English. The texts are ordinary OpenVoiceOS locale files in
-`locale/`, so the rest of Emkay's languages can follow through OVOS Localize.
+All 14 of Emkay's languages: Danish and English, written by hand, and
+Basque, Brazilian and European Portuguese, Catalan, Dutch, French, Galician,
+German, Italian, Norwegian, Spanish and Swedish, which are machine-translated
+and only lightly checked. Corrections are very welcome – the texts are
+ordinary OpenVoiceOS locale files in `locale/`, so they can be fixed there or
+through OVOS Localize.
+
+The translated locales are generated from `tools/translations/<lang>.py` by
+`python tools/translations.py <lang>`. It checks that every file English has
+is there, with the same fields, and builds the `write_*` screen texts, the
+country names, `skill.json` and the control-panel texts.
 
 ## Category
 

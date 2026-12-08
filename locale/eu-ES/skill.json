@@ -1,0 +1,29 @@
+{
+ "skill_id": "ovos-skill-copyright-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-copyright-teacher",
+ "package_name": "ovos-skill-copyright-teacher",
+ "pip_spec": "ovos-skill-copyright-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Egile eskubideen irakaslea",
+ "description": "Egile eskubideen, lizentzien eta software librearen irakasle pazientea: norena den egiten duzuna, erabil dezakezun, domeinu publikoa, Creative Commons, doakoa ala librea – eta erantzun bakoitzak non balio duen esaten du.",
+ "examples": [
+  "Irakatsi egile eskubideak",
+  "Zer da domeinu publikoa?",
+  "Zenbat irauten dute egile eskubideek?",
+  "Zer da copyleft?",
+  "Zerez eginda zaude?"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "copyright",
+  "licenses",
+  "creative-commons",
+  "public-domain",
+  "free-software",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-copyright-teacher/main/icon.png"
+}
