@@ -37,8 +37,12 @@ file, shared with Emkay's other teachers.
 
 ## Languages
 
-Danish and English to begin with. The texts are ordinary OpenVoiceOS locale
-files, so the rest of Emkay's languages can follow through OVOS Localize.
+All 14 of Emkay's languages. Danish and English are written by hand; Basque,
+Brazilian and European Portuguese, Catalan, Dutch, French, Galician, German,
+Italian, Norwegian, Spanish and Swedish are translated automatically and only
+lightly checked – corrections are very welcome, through OVOS Localize or the
+locale files. Country names follow the language ("au Danemark",
+"Danimarkan"), and every answer still says where it holds.
 Licence names are said in full ("Creative Commons Attribution, Non-Commercial")
 and written short on the board ("CC BY-NC 4.0").
 
