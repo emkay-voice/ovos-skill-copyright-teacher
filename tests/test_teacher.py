@@ -104,6 +104,10 @@ def test_conditions():
     assert law.may_i("cc0", "remix").conditions == []
 
 
+#: engines about words and ideas, not about a law: no "where"
+NO_LAW = {"cc_marks", "free_or_gratis", "borrow_copy_share"}
+
+
 def test_every_answer_says_where():
     for country in PLACES:
         for e in placed(country):
@@ -111,7 +115,7 @@ def test_every_answer_says_where():
                 for seed in range(20):
                     p = e.generate(lvl.id, seed)
                     keys = [s.key for s in p.steps]
-                    if e.id not in ("cc_marks", "free_or_gratis"):
+                    if e.id not in NO_LAW:
                         assert any(k.startswith(("where_", "term_")) for k in keys), (e.id, keys)
 
 

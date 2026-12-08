@@ -43,6 +43,7 @@ class HowLong(PlaceEngine):
                      Step("unknown_free" if free else "unknown_not_free", data)]
             return Problem(question="how_long_unknown", data=data, answer=YES if free else NO, kind=CHOICE,
                            choices=[YES, NO], display=f"† {died} → ?", steps=steps,
+                           drawing={"scene": "term", "died": died, "year": year, "term": None},
                            hints=[Step("hint_unknown", data)])
         region = law.region_of(country)
         rule = law.REGIONS[region]
@@ -59,6 +60,7 @@ class HowLong(PlaceEngine):
         steps.append(Step("is_free" if free else "not_free_yet", data))
         p = Problem(question="how_long", data=data, answer=YES if free else NO, kind=CHOICE,
                     choices=[YES, NO], display=f"† {died}", steps=steps,
+                    drawing={"scene": "term", "died": died, "year": year, "term": rule["term"]},
                     hints=[Step("hint_add_years", data)])
         p.add_mistake(NO if free else YES, "counted_wrong")
         return p

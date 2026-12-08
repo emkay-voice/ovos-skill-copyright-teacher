@@ -1,0 +1,7 @@
+# mine, easy to hard: the first questions, then all of them.
+- id: basic
+  grade: k
+  params: {set: basic}
+- id: more
+  grade: g2
+  params: {set: more}

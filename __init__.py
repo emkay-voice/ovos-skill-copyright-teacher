@@ -32,7 +32,7 @@ from .engines import all_engines
 
 #: values said by a dialog of their own: <field> -> <prefix><value>.dialog
 NAMED = {"work": "name_work_", "it": "name_it_", "license": "name_license_", "meaning": "meaning_",
-         "thing": "thing_"}
+         "thing": "thing_", "situation": "situation_"}
 #: what a choice or an answer is called: the first of these that exists
 CHOICE_NAMES = ("name_mark_{}", "name_answer_{}")
 MARK_WRITTEN = {"by": "BY", "sa": "SA", "nc": "NC", "nd": "ND", "cc0": "CC0"}

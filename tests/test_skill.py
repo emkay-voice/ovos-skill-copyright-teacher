@@ -77,9 +77,12 @@ def test_answers_in_a_lesson(skill, monkeypatch):
     assert read("det er både gratis og fri") == "both"
     assert read("hverken gratis eller fri") == "neither"
     assert read("jeg tror det er gratis") == "gratis"
+    bcs = skill.engines["borrow_copy_share"].generate("basic", 1)
+    assert skill.parse_answer("det er at kopiere", bcs, "da-DK") == "copy"
     at(monkeypatch, "en-US", "us")
     assert skill.parse_answer("it is free of charge", p, "en-US") == "gratis"
     assert skill.parse_answer("free as in freedom", p, "en-US") == "free"
+    assert skill.parse_answer("I think it's sharing", bcs, "en-US") == "share"
     marks = skill.engines["cc_marks"].generate("four", 1)
     assert skill.parse_answer("n c", marks, "en-US") == "nc"
 
@@ -99,6 +102,9 @@ def test_the_board_draws_the_licence(skill):
     svg = board.svg({"title": "CC BY-NC 4.0 ?", "lines": ["…"], "drawing": {"license": "by_nc"}})
     assert svg.count("<circle") >= 3 and ">BY<" in svg and ">NC<" in svg
     assert board.marks_of({"license": "all_rights"}) == ["copy"]
+    term = {"title": "† 1955", "lines": [], "drawing": {"scene": "term", "died": 1955, "year": 2026, "term": 70}}
+    assert "+70" not in board.svg({**term, "step": -1})      # not before the working has begun
+    assert "+70" in board.svg({**term, "step": 0})
 
 
 def test_may_i_problem_for_a_question():

@@ -12,9 +12,8 @@ It is built on [ovos-teacher-core](https://github.com/emkay-voice/ovos-teacher-c
 which does the teaching: the lesson (*I show you, we do one together, you
 practise*), quick practice, the quiz, levels, reviews and learners.
 
-This is the first part: level 2 (ages 10–13). Level 1 (6–9), the history of
-free software and open source (14–18) and licence compatibility (adults) come
-next.
+Levels, as in the plan: level 1 "who owns a drawing?" (ages 6–9) and level 2
+"may I use it?" (10–13).
 
 ## Examples
 
@@ -33,6 +32,8 @@ CC BY-NC billede på t-shirts, jeg sælger?", "Hvor længe varer ophavsretten?"
 
 | Topic | What | From |
 |---|---|---|
+| Who owns it? | what you make is yours; ask first and say who made it | the year before grade 1 |
+| Borrowing, copying or sharing | the book goes back, there are more of it, or others see it | grade 1 |
 | Copyright | what you make is yours, it comes by itself, Google is not a licence | grade 4 |
 | The Creative Commons marks | BY, SA, NC, ND – and CC0 | grade 4 |
 | May I? | a work + a licence + something you want to do → yes or no, and why | grade 5 |
@@ -46,8 +47,20 @@ the football club's website, your own version, music in a video, t-shirts you
 sell, a game you sell). The answer and the explanation follow from a table of
 what each licence allows ([law/licenses.yaml](law/licenses.yaml)).
 
-The board shows the licence as badges under the question – our own drawings,
-one per mark.
+## The board
+
+Everything said is also written on the board, and under it there is a
+picture – our own drawings in Emkay's colours, with no photos and no faces:
+
+- the licence as badges, one per mark (a person for BY, two arrows going
+  round for SA, a coin crossed out for NC, an equals sign for ND, a zero for
+  CC0, © and © crossed out), with the work in front of them
+- a child, an arrow and the work, for "who made it?"
+- a book going back, two sheets alike and one drawing to many, for borrowing,
+  copying and sharing
+- a ruler from the year the author died (+50, +60, +70, +100) with your
+  country's term lit up and this year marked – shown once the working has
+  begun, so it doesn't give the answer away
 
 ## Where the answer applies
 

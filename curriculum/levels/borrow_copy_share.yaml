@@ -1,0 +1,7 @@
+# borrow_copy_share: the first situations, then all of them.
+- id: basic
+  grade: g1
+  params: {set: basic}
+- id: more
+  grade: g3
+  params: {set: more}
