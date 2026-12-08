@@ -1,7 +1,9 @@
 # Our own reading of what children and young people can learn about
 # copyright, licences and free software, in the Copyright Teacher plan's
 # levels: level 1 (ages 6–9, k–g3), level 2 (10–13, g4–g7), level 3 (14–16,
-# g8–g10). The rules are explained in broad strokes, never as legal advice.
+# g8–g10). Level 4 – practice for adults and developers – is put at the top
+# of the ladder, g10, as the shared ladder ends there. The rules are explained
+# in broad strokes, never as legal advice.
 k:
 - goal: whose_is_it
   practise: [mine/basic]
@@ -57,8 +59,21 @@ g9:
 - goal: copyright_in_the_world
   practise: [world/basic]
 - {goal: what_emkay_is_made_of, kind: practical, activity: activity_inspector}
+- goal: copyright_trademark_patent
+  practise: [ip_kind/all]
 g10:
 - goal: history_more
   practise: [history/more]
 - goal: ai_and_copyright
   practise: [world/more]
+- goal: compatibility
+  practise: [compatibility/permissive, compatibility/all]
+- goal: networks_and_files
+  practise: [practice/network_files]
+- goal: changing_a_licence
+  practise: [practice/relicense]
+- goal: data_and_models
+  practise: [data_models/data]
+- goal: rights_patents_people
+  practise: [data_models/rights]
+- {goal: read_a_licence, kind: practical, activity: activity_spdx}

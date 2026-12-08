@@ -165,3 +165,21 @@ def compatible(component: str, project: str) -> bool:
     ``project`` ("closed": code you don't share), the project keeping its
     licence? From the compatibility table in law/software.yaml."""
     return bool(COMPAT["projects"][project][component])
+
+
+def compat_reason(component: str, project: str) -> str:
+    """Why – a dialog name: the rule that decides it."""
+    if component == project:
+        return "same"
+    kind = SOFTWARE[component]["kind"]
+    if kind == "permissive":
+        return "apache_gpl2" if (component, project) == ("apache_2", "gpl_2_only") else "permissive"
+    if kind == "weak":
+        return "weak"
+    if project in ("closed", "mit", "apache_2"):
+        return "copyleft_spreads"
+    if component == "agpl_3":
+        return "agpl_gpl3" if project == "gpl_3" else "gpl_versions"
+    if component == "gpl_2_plus":
+        return "or_later"
+    return "gpl_versions"

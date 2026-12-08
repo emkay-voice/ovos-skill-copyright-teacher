@@ -13,7 +13,9 @@ which does the teaching: the lesson (*I show you, we do one together, you
 practise*), quick practice, the quiz, levels, reviews and learners.
 
 Levels, as in the plan: level 1 "who owns a drawing?" (ages 6–9), level 2
-"may I use it?" (10–13) and level 3 "free software and open source" (14–18).
+"may I use it?" (10–13), level 3 "free software and open source" (14–18) and
+level 4, practice for adults and developers. The shared grade ladder ends at
+grade 10, so level 4 sits at the top of it.
 
 ## Examples
 
@@ -26,6 +28,7 @@ Levels, as in the plan: level 1 "who owns a drawing?" (ages 6–9), level 2
 - "Copyright quiz"
 - "What are you made of?"
 - "What is copyleft?"
+- "May I use Apache 2.0 code in a GPL 2 only project?"
 
 In Danish: "Lær mig om ophavsret", "Lad os øve må jeg det", "Må jeg bruge et
 CC BY-NC billede på t-shirts, jeg sælger?", "Hvor længe varer ophavsretten?"
@@ -46,6 +49,10 @@ CC BY-NC billede på t-shirts, jeg sælger?", "Hvor længe varer ophavsretten?"
 | From GNU to today | what came first: GNU, the FSF, the GPL, Linux, open source, Creative Commons … Mycroft | grade 8 |
 | Where in the world? | the same book in another country – free there, but not here? | grade 9 |
 | Copyright in the world | Berne, fair use vs. the EU's exceptions, and AI – presented neutrally | grade 9 |
+| Copyright, trademark or patent | three different things | grade 9 |
+| Compatibility | may code under one licence go into a project under another – or a closed program? | level 4 |
+| Licences in practice | AGPL and networks, LGPL and libraries, dual licensing, SPDX, LICENSE and NOTICE, changing a licence (CLA vs. DCO) | level 4 |
+| Data and models | data licences, open weights vs. open source AI, moral rights, software patents, the people behind | level 4 |
 
 **May I?** is worked out, not written out: a picture, a song, a photo, a
 drawing or a story; a licence (all rights reserved, public domain, CC0 and the

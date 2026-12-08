@@ -1,0 +1,8 @@
+# compatibility: the well-known licences into closed, MIT and GPL-3.0
+# projects first; then every licence and project in law/software.yaml.
+- id: permissive
+  grade: g10
+  params: {components: [mit, bsd_3, apache_2, gpl_3], projects: [closed, mit, gpl_3]}
+- id: all
+  grade: g10
+  params: {components: [mit, bsd_3, apache_2, lgpl_2_1, mpl_2, gpl_2_only, gpl_2_plus, gpl_3, agpl_3], projects: [closed, mit, apache_2, gpl_2_only, gpl_3]}

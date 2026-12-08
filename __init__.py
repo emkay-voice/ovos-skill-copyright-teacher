@@ -34,7 +34,8 @@ from .engines import all_engines
 NAMED = {"work": "name_work_", "it": "name_it_", "license": "name_license_", "meaning": "meaning_",
          "thing": "thing_", "situation": "situation_", "a": "name_event_", "b": "name_event_",
          "first": "name_event_", "later": "name_event_", "software": "name_software_",
-         "freedom_case": "freedom_case_", "freedom": "name_answer_"}
+         "freedom_case": "freedom_case_", "freedom": "name_answer_", "component": "name_software_",
+         "project": "name_project_", "ip_case": "ip_case_"}
 #: fields that are a place: said "in Denmark and the rest of the EU"
 PLACES = ("where", "other")
 #: what a choice or an answer is called: the first of these that exists
@@ -45,7 +46,8 @@ ABOUT = {"copyright": "copyright_basics", "public_domain": "how_long", "creative
          "cc0": "cc_marks", "free_gratis": "free_or_gratis", "how_long": "how_long",
          "emkay_license": "free_or_gratis", "gpl": "copyleft", "copyleft": "copyleft",
          "open_source": "history", "stallman": "history", "four_freedoms": "four_freedoms",
-         "made_of": "copyleft"}
+         "made_of": "copyleft", "agpl": "practice", "lgpl": "practice", "spdx": "practice", "cla": "practice",
+         "dco": "practice"}
 #: a confident answer: the teacher really knows these
 CONF_MAY_I, CONF_ABOUT = 0.9, 0.85
 
@@ -153,7 +155,7 @@ class CopyrightTeacherSkill(TeacherSkill):
     def write_value(self, value, field, lang):
         if field == "license" and value in law.LICENSES:
             return law.LICENSES[value]["written"]
-        if field == "software" and value in law.SOFTWARE:
+        if field in ("software", "component", "project") and value in law.SOFTWARE:
             return law.SOFTWARE[value]["written"]
         if field in ("a", "b", "first", "later") and value in law.HISTORY:
             return law.HISTORY[value]["written"]
@@ -270,6 +272,26 @@ class CopyrightTeacherSkill(TeacherSkill):
         lic = "_".join(["by"] + [m for m in marks if m != "by"])
         return lic if lic in law.LICENSES else None
 
+    def compat_in(self, said: str):
+        """(component, project) when a sentence asks whether code under one
+        licence may go into a project under another – or a closed program."""
+        if not self._found(said, "may"):
+            return None
+        found = []
+        for sw in law.SOFTWARE:
+            for at, phrase in self._found(said, "sw_" + sw):
+                found.append((at, len(phrase), sw))
+        kept = []
+        for at, size, sw in sorted(found, key=lambda f: -f[1]):
+            if not any(a <= at < a + s or at <= a < at + size for a, s, _ in kept):
+                kept.append((at, size, sw))
+        named = [sw for _, _, sw in sorted(kept)]
+        if len(named) >= 2 and named[1] in law.COMPAT["projects"]:
+            return named[0], named[1]
+        if len(named) == 1 and self._found(said, "closed"):
+            return named[0], "closed"
+        return None
+
     def action_in(self, said: str, work: str):
         sells, changes = bool(self._found(said, "sell")), bool(self._found(said, "change"))
         if self._found(said, "video") and work == "song":
@@ -302,6 +324,12 @@ class CopyrightTeacherSkill(TeacherSkill):
             if self._found(said, f"about_{kind}"):
                 return {"answer": " ".join(self.about(kind, r)), "conf": CONF_ABOUT, "offer": "qa_offer_practise",
                         "offer_data": {}, "engine": eid}
+        compat = self.compat_in(said)
+        if compat:
+            p = self.engines["compatibility"].problem(*compat)
+            lines = [r.line("qa_may_i_" + p.answer)] + [r.line("step_" + s.key, s.data) for s in p.steps[1:]]
+            return {"answer": " ".join(lines + [r.line("qa_not_advice")]), "conf": CONF_MAY_I,
+                    "offer": "qa_offer_practise", "offer_data": {}, "engine": "compatibility"}
         lic = self.license_in(said)
         if lic:
             work = self.work_in(said)

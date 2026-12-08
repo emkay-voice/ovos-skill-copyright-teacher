@@ -1,0 +1,7 @@
+# practice: networks, libraries, dual licensing and the files; then changing a licence.
+- id: network_files
+  grade: g10
+  params: {topics: [network, files]}
+- id: relicense
+  grade: g10
+  params: {topics: [relicense]}

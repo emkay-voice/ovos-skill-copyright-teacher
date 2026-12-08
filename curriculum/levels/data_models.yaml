@@ -1,0 +1,7 @@
+# data_models: data and models; then moral rights, patents and the people.
+- id: data
+  grade: g10
+  params: {topics: [data]}
+- id: rights
+  grade: g10
+  params: {topics: [rights]}

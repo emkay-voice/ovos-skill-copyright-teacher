@@ -191,3 +191,18 @@ def test_the_inspector():
     assert t == {"apache": 1, "mit": 1, "lgpl": 1, "gpl": 1, "unknown": 1, "agpl": 1}
     assert inspector.skill_package("ovos-skill-x.someone", dists) == ("ovos-skill-x", "AGPL-3.0")
     assert inspector.skill_package("nobody", dists) is None
+
+
+# ---- level 4 -----------------------------------------------------------------------------
+
+def test_the_reason_fits_the_answer():
+    yes = {"same", "permissive", "weak", "or_later", "agpl_gpl3"}
+    for c in law.SOFTWARE:
+        for p in law.COMPAT["projects"]:
+            assert law.compatible(c, p) == (law.compat_reason(c, p) in yes), (c, p)
+
+
+def test_compatibility():
+    assert law.compatible("mit", "gpl_3") and not law.compatible("gpl_3", "mit")
+    assert not law.compatible("apache_2", "gpl_2_only") and law.compatible("apache_2", "gpl_3")
+    assert law.compatible("lgpl_2_1", "closed") and not law.compatible("agpl_3", "closed")
