@@ -105,7 +105,7 @@ def test_conditions():
 
 
 #: engines about words and ideas, not about a law: no "where"
-NO_LAW = {"cc_marks", "free_or_gratis", "borrow_copy_share"}
+NO_LAW = {"cc_marks", "free_or_gratis", "borrow_copy_share", "four_freedoms", "history"}
 
 
 def test_every_answer_says_where():
@@ -116,7 +116,7 @@ def test_every_answer_says_where():
                     p = e.generate(lvl.id, seed)
                     keys = [s.key for s in p.steps]
                     if e.id not in NO_LAW:
-                        assert any(k.startswith(("where_", "term_")) for k in keys), (e.id, keys)
+                        assert any(k.startswith(("where_", "term_", "home_")) for k in keys), (e.id, keys)
 
 
 # ---- how long? --------------------------------------------------------------------------
@@ -138,3 +138,56 @@ def test_unknown_place_asks_only_what_holds_everywhere():
         p = e.generate("near", seed)
         assert p.question == "how_long_unknown"
         assert law.free_everywhere(p.data["died"], p.data["year"]) is not None
+
+
+# ---- level 3 -----------------------------------------------------------------------------
+
+def test_history_and_software_have_sources():
+    for name, rule in [*law.HISTORY.items(), *law.SOFTWARE.items()]:
+        assert str(rule.get("source", "")).strip() and isinstance(rule.get("checked"), datetime.date), name
+    assert str(law.COMPAT.get("source", "")).strip() and isinstance(law.COMPAT.get("checked"), datetime.date)
+    for project, row in law.COMPAT["projects"].items():
+        assert set(row) == set(law.SOFTWARE), project
+
+
+def test_where_in_world_compares_with_home():
+    from ovos_skill_copyright_teacher.engines.level3 import WhereInWorld
+    e = WhereInWorld()
+    p = e.problem("us", "dk", 1960, 1925, 2026)        # free in the USA by publication, not yet in the EU
+    assert p.answer == "yes" and [s.key for s in p.steps][-1] == "home_not_free"
+    p = e.problem("gb", "dk", 1940, 1930, 2026)
+    assert p.answer == "yes" and [s.key for s in p.steps][-1] == "home_same"
+    p = e.problem("in", "", 1960, 1930, 2026)
+    assert [s.key for s in p.steps][-1] == "home_unknown"
+
+
+class FakeDist:
+    def __init__(self, name, license="", classifiers=(), expr=None, eps=()):
+        self.metadata = _Meta({"Name": name, "License": license, "License-Expression": expr}, classifiers)
+        self.entry_points = eps
+
+
+class _Meta(dict):
+    def __init__(self, d, classifiers):
+        super().__init__({k: v for k, v in d.items() if v})
+        self.classifiers = list(classifiers)
+
+    def get_all(self, key):
+        return self.classifiers if key == "Classifier" else None
+
+
+class EP:
+    def __init__(self, group, name):
+        self.group, self.name = group, name
+
+
+def test_the_inspector():
+    from ovos_skill_copyright_teacher import inspector
+    dists = [FakeDist("a", expr="Apache-2.0"), FakeDist("b", classifiers=["License :: OSI Approved :: MIT License"]),
+             FakeDist("c", license="GNU Lesser General Public License v3"), FakeDist("d", expr="GPL-3.0-or-later"),
+             FakeDist("e", license="x" * 200), FakeDist("a", expr="Apache-2.0"),
+             FakeDist("ovos-skill-x", expr="AGPL-3.0", eps=[EP("opm.skill", "ovos-skill-x.someone")])]
+    t = inspector.tally(dists)
+    assert t == {"apache": 1, "mit": 1, "lgpl": 1, "gpl": 1, "unknown": 1, "agpl": 1}
+    assert inspector.skill_package("ovos-skill-x.someone", dists) == ("ovos-skill-x", "AGPL-3.0")
+    assert inspector.skill_package("nobody", dists) is None

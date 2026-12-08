@@ -1,0 +1,8 @@
+# copyleft: copyleft or permissive for the best-known licences; then weak
+# copyleft too, and may a company build it into a closed program it sells?
+- id: kinds
+  grade: g8
+  params: {licenses: [mit, apache_2, gpl_3, bsd_3], ask: [kind]}
+- id: closed
+  grade: g9
+  params: {licenses: [mit, apache_2, bsd_3, gpl_2_only, gpl_3, agpl_3, lgpl_2_1, mpl_2], ask: [kind, closed], weak: true}

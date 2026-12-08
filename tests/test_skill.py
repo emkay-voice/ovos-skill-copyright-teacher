@@ -112,3 +112,20 @@ def test_may_i_problem_for_a_question():
     e.place = lambda: "us"
     p = e.problem("song", "by_nd", "video")
     assert p.answer == "no" and [s.key for s in p.steps][-1] == "where_license_country"
+
+
+def test_level_3_questions(skill, monkeypatch):
+    at(monkeypatch, "da-DK", "dk")
+    assert "copyleft" in ask(skill, "hvad er gpl")
+    assert "omdiskuteret" in ask(skill, "hvem er Richard Stallman")
+    assert "pakker" in ask(skill, "hvad er du lavet af")
+
+
+def test_the_inspector_names_the_last_skill(skill, monkeypatch):
+    from ovos_bus_client.message import Message
+    at(monkeypatch, "en-US", "us")
+    skill.handle_inspect_last(Message("x"))
+    assert "haven't seen" in skill.said[-1]
+    skill.handle_skill_used(Message("mycroft.skill.handler.start", {}, {"skill_id": "ovos-skill-nowhere.test"}))
+    skill.handle_inspect_last(Message("x"))
+    assert "ovos-skill-nowhere" in skill.said[-1]

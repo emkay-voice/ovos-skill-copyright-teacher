@@ -1,0 +1,149 @@
+# Software licences: what kind each is, and what it lets a company do –
+# levels 3 and 4. Like licenses.yaml, every licence has a source and the date
+# it was last checked against it.
+#
+#   kind        permissive – nearly anything, also closed products
+#               weak       – copyleft for the library or the files themselves
+#               strong     – the whole program you build with it
+#               network    – strong, and also when people only use it over a network
+#   closed_ok   a company may build it into a closed program it sells, without
+#               sharing its own code (weak: as a library / in files of its own)
+#   notice      keep the copyright notice and licence text (and for Apache a
+#               NOTICE file, if there is one)
+#   patents     the licence gives an explicit patent licence
+
+licenses:
+  mit:
+    written: MIT
+    spdx: MIT
+    kind: permissive
+    closed_ok: true
+    patents: false
+    source: "https://spdx.org/licenses/MIT.html; https://opensource.org/license/mit"
+    checked: 2026-12-08
+  bsd_3:
+    written: BSD-3-Clause
+    spdx: BSD-3-Clause
+    kind: permissive
+    closed_ok: true
+    patents: false
+    source: "https://spdx.org/licenses/BSD-3-Clause.html"
+    checked: 2026-12-08
+  apache_2:
+    written: Apache-2.0
+    spdx: Apache-2.0
+    kind: permissive
+    closed_ok: true
+    patents: true
+    source: "https://www.apache.org/licenses/LICENSE-2.0 (§3 patents, §4 NOTICE)"
+    checked: 2026-12-08
+  lgpl_2_1:
+    written: LGPL-2.1
+    spdx: LGPL-2.1-or-later
+    kind: weak
+    closed_ok: true
+    patents: false
+    source: "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html"
+    checked: 2026-12-08
+  mpl_2:
+    written: MPL-2.0
+    spdx: MPL-2.0
+    kind: weak
+    closed_ok: true
+    patents: true
+    source: "https://www.mozilla.org/en-US/MPL/2.0/ and the MPL 2.0 FAQ"
+    checked: 2026-12-08
+  gpl_2_only:
+    written: GPL-2.0-only
+    spdx: GPL-2.0-only
+    kind: strong
+    closed_ok: false
+    patents: false
+    source: "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+    checked: 2026-12-08
+  gpl_2_plus:
+    written: GPL-2.0-or-later
+    spdx: GPL-2.0-or-later
+    kind: strong
+    closed_ok: false
+    patents: false
+    source: "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html (§9, 'any later version')"
+    checked: 2026-12-08
+  gpl_3:
+    written: GPL-3.0
+    spdx: GPL-3.0-or-later
+    kind: strong
+    closed_ok: false
+    patents: true
+    source: "https://www.gnu.org/licenses/gpl-3.0.html"
+    checked: 2026-12-08
+  agpl_3:
+    written: AGPL-3.0
+    spdx: AGPL-3.0-or-later
+    kind: network
+    closed_ok: false
+    patents: true
+    source: "https://www.gnu.org/licenses/agpl-3.0.html (§13 remote network interaction)"
+    checked: 2026-12-08
+
+# May a component under <component> go into a project you publish under
+# <project>, with the project keeping its licence? ("closed" is a program
+# whose code you don't share.) The components keep their own licence and
+# notices either way.
+compat:
+  source: >-
+    FSF, Various Licenses and Comments about Them (https://www.gnu.org/licenses/license-list.html);
+    Apache, GPL compatibility (https://www.apache.org/licenses/GPL-compatibility.html);
+    MPL 2.0 §3.3 and FAQ (secondary licences); GPL-3.0 §13 (AGPL); LGPL-2.1 §6 (linking)
+  checked: 2026-12-08
+  projects:
+    closed:
+      mit: true
+      bsd_3: true
+      apache_2: true
+      lgpl_2_1: true      # as a library others can swap for their own version
+      mpl_2: true         # the MPL files themselves stay MPL, changes to them shared
+      gpl_2_only: false
+      gpl_2_plus: false
+      gpl_3: false
+      agpl_3: false
+    mit:
+      mit: true
+      bsd_3: true
+      apache_2: true
+      lgpl_2_1: true
+      mpl_2: true
+      gpl_2_only: false   # the whole would have to be GPL
+      gpl_2_plus: false
+      gpl_3: false
+      agpl_3: false
+    apache_2:
+      mit: true
+      bsd_3: true
+      apache_2: true
+      lgpl_2_1: true
+      mpl_2: true
+      gpl_2_only: false
+      gpl_2_plus: false
+      gpl_3: false
+      agpl_3: false
+    gpl_2_only:
+      mit: true
+      bsd_3: true
+      apache_2: false     # FSF: Apache-2.0's patent terms don't fit GPLv2
+      lgpl_2_1: true
+      mpl_2: true         # MPL 2.0 lists GPL 2.0 as a secondary licence
+      gpl_2_only: true
+      gpl_2_plus: true
+      gpl_3: false        # v2-only and v3 can't be combined
+      agpl_3: false
+    gpl_3:
+      mit: true
+      bsd_3: true
+      apache_2: true
+      lgpl_2_1: true
+      mpl_2: true
+      gpl_2_only: false
+      gpl_2_plus: true
+      gpl_3: true
+      agpl_3: true        # GPL-3.0 §13 – the AGPL part keeps its network clause

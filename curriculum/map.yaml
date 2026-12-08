@@ -42,3 +42,23 @@ g7:
   practise: [how_long/near]
 - goal: free_or_gratis_more
   practise: [free_or_gratis/more]
+g8:
+- goal: four_freedoms
+  practise: [four_freedoms/all]
+- goal: copyleft_or_permissive
+  practise: [copyleft/kinds]
+- goal: history
+  practise: [history/basic]
+g9:
+- goal: closed_programs
+  practise: [copyleft/closed]
+- goal: where_in_world
+  practise: [where_in_world/all]
+- goal: copyright_in_the_world
+  practise: [world/basic]
+- {goal: what_emkay_is_made_of, kind: practical, activity: activity_inspector}
+g10:
+- goal: history_more
+  practise: [history/more]
+- goal: ai_and_copyright
+  practise: [world/more]

@@ -1,0 +1,7 @@
+# world: layers of rules, fair use and the EU's exceptions; then AI too.
+- id: basic
+  grade: g9
+  params: {set: basic}
+- id: more
+  grade: g10
+  params: {set: more}

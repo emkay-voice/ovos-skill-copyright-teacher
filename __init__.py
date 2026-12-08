@@ -27,19 +27,25 @@ from ovos_teacher_core.speech import Renderer, find_file, lang_dir
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 
-from . import board, law
+from . import board, inspector, law
 from .engines import all_engines
 
 #: values said by a dialog of their own: <field> -> <prefix><value>.dialog
 NAMED = {"work": "name_work_", "it": "name_it_", "license": "name_license_", "meaning": "meaning_",
-         "thing": "thing_", "situation": "situation_"}
+         "thing": "thing_", "situation": "situation_", "a": "name_event_", "b": "name_event_",
+         "first": "name_event_", "later": "name_event_", "software": "name_software_",
+         "freedom_case": "freedom_case_", "freedom": "name_answer_"}
+#: fields that are a place: said "in Denmark and the rest of the EU"
+PLACES = ("where", "other")
 #: what a choice or an answer is called: the first of these that exists
-CHOICE_NAMES = ("name_mark_{}", "name_answer_{}")
+CHOICE_NAMES = ("name_mark_{}", "name_answer_{}", "name_event_{}")
 MARK_WRITTEN = {"by": "BY", "sa": "SA", "nc": "NC", "nd": "ND", "cc0": "CC0"}
 #: the questions about a topic the teacher answers in the pipeline, and the engine to practise after
 ABOUT = {"copyright": "copyright_basics", "public_domain": "how_long", "creative_commons": "cc_marks",
          "cc0": "cc_marks", "free_gratis": "free_or_gratis", "how_long": "how_long",
-         "emkay_license": "free_or_gratis"}
+         "emkay_license": "free_or_gratis", "gpl": "copyleft", "copyleft": "copyleft",
+         "open_source": "history", "stallman": "history", "four_freedoms": "four_freedoms",
+         "made_of": "copyleft"}
 #: a confident answer: the teacher really knows these
 CONF_MAY_I, CONF_ABOUT = 0.9, 0.85
 
@@ -69,6 +75,13 @@ class CopyrightTeacherSkill(TeacherSkill):
     @property
     def locale_root(self):
         return join(dirname(__file__), "locale")
+
+    def initialize(self):
+        super().initialize()
+        self._last_skill = None
+        self.add_event("mycroft.skill.handler.start", self.handle_skill_used)
+        self.register_intent_file("inspect_all.intent", self.handle_inspect_all)
+        self.register_intent_file("inspect_last.intent", self.handle_inspect_last)
 
     def make_engines(self):
         engines = all_engines()
@@ -121,7 +134,7 @@ class CopyrightTeacherSkill(TeacherSkill):
         if field == "action" and isinstance(value, str) and "/" in value:
             action, work = value.split("/", 1)
             return words.line("action_" + action, {"it": work})
-        if field == "where" and isinstance(value, str):
+        if field in PLACES and isinstance(value, str):
             kind = law.where_kind(value)
             if kind == "unknown":
                 return words.line("place_unknown")
@@ -131,6 +144,8 @@ class CopyrightTeacherSkill(TeacherSkill):
         if field == "choices" and isinstance(value, list):
             names = [self._choice_name(words, v) or str(v) for v in value]
             return names[0] if len(names) < 2 else f'{", ".join(names[:-1])} {words.line("word_or")} {names[-1]}'
+        if field == "family" and isinstance(value, str):
+            return board.TALLY_LABELS.get(value, value)
         if field in ("answer", "mark", "given") and isinstance(value, str):
             return self._choice_name(words, value)
         return None
@@ -138,6 +153,10 @@ class CopyrightTeacherSkill(TeacherSkill):
     def write_value(self, value, field, lang):
         if field == "license" and value in law.LICENSES:
             return law.LICENSES[value]["written"]
+        if field == "software" and value in law.SOFTWARE:
+            return law.SOFTWARE[value]["written"]
+        if field in ("a", "b", "first", "later") and value in law.HISTORY:
+            return law.HISTORY[value]["written"]
         if field in ("mark", "given", "answer") and value in MARK_WRITTEN:
             return MARK_WRITTEN[value]
         if field == "choices" and isinstance(value, list) and all(v in MARK_WRITTEN for v in value):
@@ -146,6 +165,55 @@ class CopyrightTeacherSkill(TeacherSkill):
 
     def draw_board(self, b):
         return board.svg(b)
+
+    # ---- the licence inspector --------------------------------------------------------
+    def handle_skill_used(self, message):
+        """Remember the last skill that handled something (not this one)."""
+        sid = (message.context or {}).get("skill_id") or (message.data or {}).get("skill_id")
+        if sid and sid != self.skill_id:
+            self._last_skill = sid
+
+    def inspection(self, r) -> list:
+        """What the assistant is made of, said: how many packages, and the families."""
+        counts = inspector.tally()
+        total = sum(counts.values())
+        rows = sorted(((f, n) for f, n in counts.items() if f not in ("other", "unknown")), key=lambda kv: -kv[1])
+        parts = [r.line("inspect_part", {"n": n, "family": f}) for f, n in rows[:5]]
+        copyleft = sum(n for f, n in counts.items() if inspector.KIND.get(f) in ("strong", "network", "weak"))
+        lines = [r.line("inspect_all", {"count": total, "families": r.join(parts)}),
+                 r.line("inspect_kinds", {"copyleft": copyleft, "permissive": sum(
+                     n for f, n in counts.items() if inspector.KIND.get(f) == "permissive")})]
+        if counts.get("unknown") or counts.get("other"):
+            lines.append(r.line("inspect_rest", {"n": counts.get("unknown", 0) + counts.get("other", 0)}))
+        return lines, counts
+
+    def handle_inspect_all(self, message):
+        r = self._teacher().renderer
+        lines, counts = self.inspection(r)
+        self._show_svg(board.tally_svg(counts))
+        for line in lines:
+            self.say(line)
+        self.offer_lesson(r, "copyleft")
+
+    def handle_inspect_last(self, message):
+        r = self._teacher().renderer
+        if not self._last_skill:
+            self.say(r.line("inspect_last_none"))
+            return
+        found = inspector.skill_package(self._last_skill)
+        if not found or not found[1]:
+            self.say(r.line("inspect_last_unknown", {"skill": self._last_skill.split(".")[0]}))
+            return
+        name, text = found
+        fam = inspector.family(text)
+        self.say(r.line("inspect_last", {"package": name, "license_text": text}))
+        if fam in inspector.KIND:
+            self.say(r.line("inspect_kind_" + inspector.KIND[fam]))
+        self.offer_lesson(r, "copyleft")
+
+    def offer_lesson(self, r, eid):
+        if self.ask_yesno(r.line("qa_offer_practise")) == "yes":
+            self.after_answer({"engine": eid})
 
     # ---- answers -------------------------------------------------------------------
     def _phrases(self, name, lang=None):
@@ -260,6 +328,8 @@ class CopyrightTeacherSkill(TeacherSkill):
             else:
                 lines.append(r.line("qa_how_long_unknown"))
             return lines + [r.line("qa_not_advice")]
+        if kind == "made_of":
+            return self.inspection(r)[0]
         lines = [r.line("qa_about_" + kind)]
         if kind == "copyright":
             lines.append(r.line(f"step_where_berne_{law.where_kind(country)}", {"where": country}))

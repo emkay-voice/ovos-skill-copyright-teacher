@@ -12,8 +12,8 @@ It is built on [ovos-teacher-core](https://github.com/emkay-voice/ovos-teacher-c
 which does the teaching: the lesson (*I show you, we do one together, you
 practise*), quick practice, the quiz, levels, reviews and learners.
 
-Levels, as in the plan: level 1 "who owns a drawing?" (ages 6–9) and level 2
-"may I use it?" (10–13).
+Levels, as in the plan: level 1 "who owns a drawing?" (ages 6–9), level 2
+"may I use it?" (10–13) and level 3 "free software and open source" (14–18).
 
 ## Examples
 
@@ -24,6 +24,8 @@ Levels, as in the plan: level 1 "who owns a drawing?" (ages 6–9) and level 2
 - "How long does copyright last?"
 - "What is the difference between free and gratis?"
 - "Copyright quiz"
+- "What are you made of?"
+- "What is copyleft?"
 
 In Danish: "Lær mig om ophavsret", "Lad os øve må jeg det", "Må jeg bruge et
 CC BY-NC billede på t-shirts, jeg sælger?", "Hvor længe varer ophavsretten?"
@@ -39,6 +41,11 @@ CC BY-NC billede på t-shirts, jeg sælger?", "Hvor længe varer ophavsretten?"
 | May I? | a work + a licence + something you want to do → yes or no, and why | grade 5 |
 | Public domain | when a book becomes free – in your country | grade 5 |
 | Gratis or free | a gratis game can be closed, free software can cost money | grade 5 |
+| The four freedoms | run, study and change, share copies, share your improvements | grade 8 |
+| Copyleft or permissive | GPL, LGPL, MPL, AGPL, MIT, BSD, Apache – and may a company put it in a closed program? | grade 8 |
+| From GNU to today | what came first: GNU, the FSF, the GPL, Linux, open source, Creative Commons … Mycroft | grade 8 |
+| Where in the world? | the same book in another country – free there, but not here? | grade 9 |
+| Copyright in the world | Berne, fair use vs. the EU's exceptions, and AI – presented neutrally | grade 9 |
 
 **May I?** is worked out, not written out: a picture, a song, a photo, a
 drawing or a story; a licence (all rights reserved, public domain, CC0 and the
@@ -61,6 +68,21 @@ picture – our own drawings in Emkay's colours, with no photos and no faces:
 - a ruler from the year the author died (+50, +60, +70, +100) with your
   country's term lit up and this year marked – shown once the working has
   begun, so it doesn't give the answer away
+
+## What is Emkay made of?
+
+The licence inspector reads the licences of the packages the assistant runs –
+from their installed metadata, nothing is fetched – and shows the families as
+bars on the screen:
+
+- "What are you made of?" – "I am made of 53 packages of code. The biggest
+  families are 23 MIT, 19 Apache …"
+- "Which licence does the skill you just used have?" – the package behind the
+  last skill that answered, and its licence
+
+Free software and open source are presented with both movements' own
+reasons; Richard Stallman is described by what he did, and as a central and
+also a debated figure.
 
 ## Where the answer applies
 
@@ -86,7 +108,9 @@ questions asked of the assistant say so.
 
 ## Where the rules come from
 
-Every rule in the two tables has a source – the licence's own legal text, the
+Every rule in the tables – licences, countries, software licences and their
+compatibility ([law/software.yaml](law/software.yaml)), and the history
+([law/history.yaml](law/history.yaml)) – has a source – the licence's own legal text, the
 EU directive, the country's law – and the date it was last checked against
 it. Only the general rule is there (a known author's work: life + N years,
 from the 1st of January after); films, anonymous works, government works and

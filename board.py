@@ -13,7 +13,15 @@ our own drawings in Emkay's colours, no photos and no people's faces:
   with this country's term lit up and this year marked (once the working has
   begun, so it doesn't give the answer away)
 
-Everything drawn here knows no language: marks, years and symbols only.
+* what came first: two cards on a time line – the years show once the
+  working has begun
+* the four freedoms as four doors, 0 to 3
+* software licences as chips, with a padlock for a closed program, and
+  compatibility as an arrow from a component to a project
+* the licence inspector: a bar for each family of licences
+
+Everything drawn here knows no language: marks, years, licence names and
+symbols only.
 """
 from html import escape
 
@@ -188,6 +196,95 @@ def term_ruler(drawing: dict) -> str:
     return "".join(out)
 
 
+# ---- level 3 and 4 ------------------------------------------------------------------------
+
+def timeline(events: list, show_years: bool) -> str:
+    y = HEIGHT - STRIP + 60
+    out = [f'<path d="M120 {y} H{WIDTH - 120}" {_stroke(DIM, 5)}/>']
+    if show_years:
+        events = sorted(events, key=lambda e: law.HISTORY[e]["year"])
+    for i, e in enumerate(events):
+        cx = WIDTH / 2 + (i - (len(events) - 1) / 2) * 340
+        out.append(f'<rect x="{cx - 130}" y="{y - 34}" width="260" height="56" rx="14" fill="{BG}" '
+                   f'stroke="{ACCENT}" stroke-width="5"/>')
+        out.append(text(cx, y + 6, law.HISTORY[e]["written"], 28, WHITE))
+        if show_years:
+            out.append(text(cx, y + 62, law.HISTORY[e]["year"], 26, AMBER))
+    return "".join(out)
+
+
+def doors() -> str:
+    """The four freedoms as four doors, numbered 0 to 3."""
+    y = HEIGHT - STRIP + 20
+    colours = [COLOURS["by"], COLOURS["sa"], COLOURS["nc"], COLOURS["nd"]]
+    out = []
+    for i, c in enumerate(colours):
+        x = WIDTH / 2 + (i - 1.5) * 150 - 40
+        out.append(f'<path d="M{x} {y + 110} V{y + 20} Q{x} {y} {x + 40} {y} Q{x + 80} {y} {x + 80} {y + 20} V{y + 110}" '
+                   f'fill="{BG}" stroke="{c}" stroke-width="6"/>')
+        out.append(f'<circle cx="{x + 68}" cy="{y + 80}" r="5" fill="{c}"/>')
+        out.append(text(x + 40, y + 70, i, 40, c))
+    return "".join(out)
+
+
+def padlock(cx, cy, c=AMBER):
+    return (f'<rect x="{cx - 26}" y="{cy - 6}" width="52" height="42" rx="6" fill="{c}"/>'
+            f'<path d="M{cx - 16} {cy - 6} V{cy - 20} a16 16 0 0 1 32 0 V{cy - 6}" {_stroke(c, 7)}/>')
+
+
+def chip(cx, cy, label, c=ACCENT):
+    w = max(150, 22 * len(label))
+    return (f'<rect x="{cx - w / 2}" y="{cy - 30}" width="{w}" height="56" rx="28" fill="{BG}" '
+            f'stroke="{c}" stroke-width="5"/>' + text(cx, cy + 9, label, 28, WHITE))
+
+
+def software(d: dict) -> str:
+    """Licence chips; a padlock for a closed program; an arrow from a
+    component to a project for compatibility."""
+    cy = HEIGHT - STRIP + 66
+    lics = d.get("licenses") or []
+    if d.get("project"):
+        project = d["project"]
+        label = law.SOFTWARE[project]["written"] if project in law.SOFTWARE else ""
+        out = chip(WIDTH / 2 - 220, cy, law.SOFTWARE[lics[0]]["written"])
+        out += f'<path d="M{WIDTH / 2 - 100} {cy} h170 m-18 -14 l18 14 l-18 14" {_stroke(DIM, 6)}/>'
+        if project == "closed":
+            out += padlock(WIDTH / 2 + 220, cy - 8)
+        else:
+            out += chip(WIDTH / 2 + 220, cy, label, AMBER)
+        return out
+    out = "".join(chip(WIDTH / 2 + (i - (len(lics) - 1) / 2) * 260 - (60 if d.get("closed") else 0), cy,
+                       law.SOFTWARE[lic]["written"]) for i, lic in enumerate(lics))
+    if d.get("closed"):
+        out += f'<path d="M{WIDTH / 2 + 50} {cy} h70" {_stroke(DIM, 6)}/>' + padlock(WIDTH / 2 + 170, cy - 8)
+    return out
+
+
+TALLY_COLOURS = {"apache": "#22a7f0", "mit": "#4cd28a", "bsd": "#7CB342", "isc": "#40DBB0", "psf": "#3A86C8",
+                 "lgpl": "#f5c518", "mpl": "#ffb347", "gpl": "#ef5b5b", "agpl": "#C2185B", "cc0": "#c7d0dc",
+                 "other": "#555", "unknown": "#333"}
+TALLY_LABELS = {"apache": "Apache", "mit": "MIT", "bsd": "BSD", "isc": "ISC", "psf": "PSF", "lgpl": "LGPL",
+                "mpl": "MPL", "gpl": "GPL", "agpl": "AGPL", "cc0": "CC0", "other": "…", "unknown": "?"}
+
+
+def tally_svg(counts: dict) -> str:
+    """The licence inspector: a bar for each family, the biggest first."""
+    rows = sorted(counts.items(), key=lambda kv: -kv[1])[:9]
+    total = sum(counts.values()) or 1
+    top = max([n for _, n in rows] or [1])
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}">',
+           f'<rect width="{WIDTH}" height="{HEIGHT}" fill="{BG}"/>',
+           text(WIDTH / 2, 70, total, 56, WHITE)]
+    for i, (fam, n) in enumerate(rows):
+        y = 120 + i * 52
+        w = (WIDTH - 340) * n / top
+        out.append(text(150, y + 30, TALLY_LABELS.get(fam, fam), 28, WHITE, anchor="end"))
+        out.append(f'<rect x="170" y="{y}" width="{max(w, 4)}" height="38" rx="8" fill="{TALLY_COLOURS.get(fam, DIM)}"/>')
+        out.append(text(180 + w, y + 29, n, 26, DIM, anchor="start"))
+    out.append("</svg>")
+    return "".join(out)
+
+
 # ---- the board ---------------------------------------------------------------------------
 
 def picture(b: dict) -> str:
@@ -198,9 +295,16 @@ def picture(b: dict) -> str:
         return maker(d.get("work"))
     if scene == "bcs":
         return borrow_copy_share()
+    step = b.get("step")
+    begun = step is not None and step >= 0
     if scene == "term":
-        step = b.get("step")
-        return term_ruler(d) if step is not None and step >= 0 else ""
+        return term_ruler(d) if begun else ""
+    if scene == "timeline":
+        return timeline(d.get("events") or [], begun)
+    if scene == "doors":
+        return doors()
+    if scene == "software":
+        return software(d)
     return badges(marks_of(d), d.get("work", ""))
 
 

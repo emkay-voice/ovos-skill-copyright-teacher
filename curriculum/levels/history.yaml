@@ -1,0 +1,7 @@
+# history: the big steps first, then every event in law/history.yaml.
+- id: basic
+  grade: g8
+  params: {events: [gnu, linux, open_source, creative_commons, mycroft]}
+- id: more
+  grade: g10
+  params: {events: [gnu, fsf, gpl, linux, open_source, creative_commons, apache_2, gpl_3, mycroft]}

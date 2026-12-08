@@ -19,6 +19,12 @@ with open(join(HERE, "places.yaml"), encoding="utf-8") as f:
     _PLACES = yaml.safe_load(f)
 REGIONS = _PLACES["regions"]
 COUNTRIES = _PLACES["countries"]
+with open(join(HERE, "software.yaml"), encoding="utf-8") as f:
+    _SOFTWARE = yaml.safe_load(f)
+SOFTWARE = _SOFTWARE["licenses"]
+COMPAT = _SOFTWARE["compat"]
+with open(join(HERE, "history.yaml"), encoding="utf-8") as f:
+    HISTORY = yaml.safe_load(f)
 
 #: the countries of the EU, and of the EEA outside it
 EU = sorted(c for c, r in COUNTRIES.items() if r == "eu")
@@ -150,3 +156,12 @@ def free_everywhere(died: int, year: int) -> Optional[bool]:
     if year < died + REGIONS["berne"]["term"] + 1:
         return False
     return None
+
+
+# ---- software ------------------------------------------------------------------------
+
+def compatible(component: str, project: str) -> bool:
+    """May code under ``component`` go into a project published under
+    ``project`` ("closed": code you don't share), the project keeping its
+    licence? From the compatibility table in law/software.yaml."""
+    return bool(COMPAT["projects"][project][component])
