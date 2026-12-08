@@ -1,0 +1,31 @@
+# Our own reading of what children of 10–13 (grades 4–7) can learn about
+# copyright, public domain, Creative Commons and gratis vs. free – level 2 of
+# the Copyright Teacher plan. Level 1 (6–9), 3 (14–18) and 4 (adults) come on
+# top. The rules are explained in broad strokes, never as legal advice.
+g4:
+- goal: copyright_is_yours
+  practise: [copyright_basics/basic]
+- goal: cc_marks
+  practise: [cc_marks/four]
+g5:
+- goal: may_i_use_it
+  practise: [may_i/first]
+- goal: public_domain
+  practise: [how_long/clear]
+- goal: free_or_gratis
+  practise: [free_or_gratis/basic]
+g6:
+- goal: may_i_more
+  practise: [may_i/nc]
+- goal: cc0
+  practise: [cc_marks/with_cc0]
+- goal: copyright_more
+  practise: [copyright_basics/more]
+- {goal: credit_a_picture, kind: practical, activity: activity_credit}
+g7:
+- goal: may_i_all
+  practise: [may_i/all]
+- goal: when_free
+  practise: [how_long/near]
+- goal: free_or_gratis_more
+  practise: [free_or_gratis/more]

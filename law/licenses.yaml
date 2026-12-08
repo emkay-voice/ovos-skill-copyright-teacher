@@ -1,0 +1,106 @@
+# The licences the teacher knows, and what each of them allows.
+#
+# Every licence has a source (its own legal text, or the law it comes from)
+# and the date it was last checked against that source. "May I?" works its
+# answers out from these properties only – nothing about a licence is written
+# anywhere else in the code.
+#
+#   credit       you must say who made it (BY)
+#   share_alike  if you change it and share the result, it must have the same licence (SA)
+#   commercial   it may be used to earn money (no NC)
+#   changes      it may be changed (no ND)
+#   permission   nothing is allowed without asking the one who owns it (all rights reserved)
+#
+# "Commercial" follows Creative Commons' own definition: primarily intended for
+# or directed towards commercial advantage or monetary compensation.
+# "Changing" follows CC's "Adapted Material": putting music to moving pictures
+# always counts as changing it.
+
+all_rights:
+  written: "©"
+  permission: true
+  credit: false
+  share_alike: false
+  commercial: false
+  changes: false
+  source: "Berne Convention art. 5(2) – protection needs no registration; https://www.wipo.int/wipolex/en/text/283698"
+  checked: 2026-12-08
+
+public_domain:
+  written: "PD"
+  credit: false
+  share_alike: false
+  commercial: true
+  changes: true
+  source: "Berne Convention art. 7 – protection ends when the term has run out; https://www.wipo.int/wipolex/en/text/283698"
+  checked: 2026-12-08
+
+cc0:
+  written: "CC0 1.0"
+  spdx: CC0-1.0
+  credit: false
+  share_alike: false
+  commercial: true
+  changes: true
+  source: "https://creativecommons.org/publicdomain/zero/1.0/legalcode"
+  checked: 2026-12-08
+
+by:
+  written: "CC BY 4.0"
+  spdx: CC-BY-4.0
+  credit: true
+  share_alike: false
+  commercial: true
+  changes: true
+  source: "https://creativecommons.org/licenses/by/4.0/legalcode"
+  checked: 2026-12-08
+
+by_sa:
+  written: "CC BY-SA 4.0"
+  spdx: CC-BY-SA-4.0
+  credit: true
+  share_alike: true
+  commercial: true
+  changes: true
+  source: "https://creativecommons.org/licenses/by-sa/4.0/legalcode"
+  checked: 2026-12-08
+
+by_nc:
+  written: "CC BY-NC 4.0"
+  spdx: CC-BY-NC-4.0
+  credit: true
+  share_alike: false
+  commercial: false
+  changes: true
+  source: "https://creativecommons.org/licenses/by-nc/4.0/legalcode"
+  checked: 2026-12-08
+
+by_nd:
+  written: "CC BY-ND 4.0"
+  spdx: CC-BY-ND-4.0
+  credit: true
+  share_alike: false
+  commercial: true
+  changes: false
+  source: "https://creativecommons.org/licenses/by-nd/4.0/legalcode"
+  checked: 2026-12-08
+
+by_nc_sa:
+  written: "CC BY-NC-SA 4.0"
+  spdx: CC-BY-NC-SA-4.0
+  credit: true
+  share_alike: true
+  commercial: false
+  changes: true
+  source: "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode"
+  checked: 2026-12-08
+
+by_nc_nd:
+  written: "CC BY-NC-ND 4.0"
+  spdx: CC-BY-NC-ND-4.0
+  credit: true
+  share_alike: false
+  commercial: false
+  changes: false
+  source: "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode"
+  checked: 2026-12-08

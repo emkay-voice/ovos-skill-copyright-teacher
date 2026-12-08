@@ -1,0 +1,7 @@
+# free_or_gratis: the first examples, then all of them.
+- id: basic
+  grade: g5
+  params: {set: basic}
+- id: more
+  grade: g7
+  params: {set: more}

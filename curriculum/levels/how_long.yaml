@@ -1,0 +1,8 @@
+# how_long: far from the year a book becomes free, then close to it (and the
+# old rules in countries that made copyright longer later).
+- id: clear
+  grade: g5
+  params: {near: false}
+- id: near
+  grade: g7
+  params: {near: true}

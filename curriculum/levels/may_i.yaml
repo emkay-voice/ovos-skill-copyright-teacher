@@ -1,0 +1,17 @@
+# may_i, easy to hard: all rights reserved, public domain and BY first; then
+# NC and CC0 and changing things; then every licence and every action.
+- id: first
+  grade: g5
+  params:
+    licenses: [all_rights, public_domain, by]
+    actions: [class_blog, tshirt]
+- id: nc
+  grade: g6
+  params:
+    licenses: [all_rights, public_domain, cc0, by, by_nc, by_sa]
+    actions: [class_blog, club_site, tshirt, remix, video]
+- id: all
+  grade: g7
+  params:
+    licenses: [all_rights, public_domain, cc0, by, by_sa, by_nc, by_nd, by_nc_sa, by_nc_nd]
+    actions: [class_blog, club_site, remix, video, tshirt, sell_game, sell_remix]

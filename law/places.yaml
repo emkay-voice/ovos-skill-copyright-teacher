@@ -1,0 +1,137 @@
+# Where the teacher knows the rules: regions, and the countries in them.
+#
+# The country comes from the assistant's location in mycroft.conf
+# (location.city.state.country.code); the region is looked up here. A country
+# that isn't here – or no location at all – gets the international minimum
+# (`berne`) and a careful answer: "it may be different where you live".
+#
+# Only the general rule for a known author's work is here: protection for the
+# author's life and a number of years after the end of the year they died.
+# Films, photos in some countries, anonymous and unpublished works,
+# government works and the like have rules of their own; the teacher says
+# the rules are explained in broad strokes, never as legal advice.
+#
+#   term          years after the end of the year the author died
+#   died_before   (optional) authors who died before this year are free
+#                 already: a longer term that came later did not bring their
+#                 works back
+#   old_term      the term they ran out under, before that
+#   us            the United States' rule: by publication for works published
+#                 before 1978, else the author's life + 70
+#
+# Every rule has a source and the date it was last checked against it. Laws
+# change: check the dates when the table is updated.
+
+regions:
+  berne:
+    term: 50
+    source: "Berne Convention art. 7(1): the minimum, life + 50; https://www.wipo.int/wipolex/en/text/283698"
+    checked: 2026-12-08
+  eu:
+    term: 70
+    source: "Directive 2006/116/EC art. 1(1) and art. 8 (term of protection); https://eur-lex.europa.eu/eli/dir/2006/116/oj"
+    checked: 2026-12-08
+  eea:
+    term: 70
+    source: "EEA Agreement Annex XVII, incorporating Directive 2006/116/EC; https://www.efta.int/eea-lex/32006L0116"
+    checked: 2026-12-08
+  gb:
+    term: 70
+    source: "Copyright, Designs and Patents Act 1988 s. 12; https://www.legislation.gov.uk/ukpga/1988/48/section/12"
+    checked: 2026-12-08
+  ch:
+    term: 70
+    source: "Urheberrechtsgesetz (URG) Art. 29; https://www.fedlex.admin.ch/eli/cc/1993/1798_1798_1798/de#art_29"
+    checked: 2026-12-08
+  us:
+    term: 70
+    us: true
+    source: "17 U.S.C. §§ 302–304 and Copyright Office Circular 15a; https://www.copyright.gov/circs/circ15a.pdf"
+    checked: 2026-12-08
+  ca:
+    term: 70
+    died_before: 1972
+    old_term: 50
+    source: "Copyright Act s. 6 as amended 30 Dec 2022 (not retroactive); https://laws-lois.justice.gc.ca/eng/acts/C-42/section-6.html"
+    checked: 2026-12-08
+  au:
+    term: 70
+    died_before: 1955
+    old_term: 50
+    source: "Copyright Act 1968 s. 33, as extended 1 Jan 2005 (not retroactive); https://www.library.gov.au/research/access-collection/copyright-library-collections/how-long-does-copyright-last"
+    checked: 2026-12-08
+  jp:
+    term: 70
+    died_before: 1968
+    old_term: 50
+    source: "Copyright Act art. 51 and 57, as extended 30 Dec 2018 (not retroactive); https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/kantaiheiyo_chosakuken/1411890.html"
+    checked: 2026-12-08
+  kr:
+    term: 70
+    died_before: 1963
+    old_term: 50
+    source: "Copyright Act art. 39, as extended 1 Jul 2013 (not retroactive); https://www.wipo.int/wipolex/en/text/497975"
+    checked: 2026-12-08
+  in:
+    term: 60
+    source: "Copyright Act 1957 s. 22; https://copyright.gov.in/Copyright_Act_1957/chapter_v.html"
+    checked: 2026-12-08
+  cn:
+    term: 50
+    source: "Copyright Law (2020) art. 23; https://www.wipo.int/wipolex/en/legislation/details/22971"
+    checked: 2026-12-08
+  br:
+    term: 70
+    source: "Lei 9.610/1998 art. 41; https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+    checked: 2026-12-08
+  za:
+    term: 50
+    source: "Copyright Act 98 of 1978 s. 3; https://www.wipo.int/wipolex/en/members/profile/ZA"
+    checked: 2026-12-08
+
+# country code (ISO 3166-1 alpha-2, lower case) -> region
+countries:
+  # the EU
+  at: eu
+  be: eu
+  bg: eu
+  hr: eu
+  cy: eu
+  cz: eu
+  dk: eu
+  ee: eu
+  fi: eu
+  fr: eu
+  de: eu
+  gr: eu
+  hu: eu
+  ie: eu
+  it: eu
+  lv: eu
+  lt: eu
+  lu: eu
+  mt: eu
+  nl: eu
+  pl: eu
+  pt: eu
+  ro: eu
+  sk: eu
+  si: eu
+  es: eu
+  se: eu
+  # the EEA outside the EU
+  is: eea
+  li: eea
+  "no": eea
+  # each on its own
+  gb: gb
+  ch: ch
+  us: us
+  ca: ca
+  au: au
+  jp: jp
+  kr: kr
+  in: in
+  cn: cn
+  br: br
+  za: za

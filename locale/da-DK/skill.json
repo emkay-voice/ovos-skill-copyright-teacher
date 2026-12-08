@@ -1,0 +1,30 @@
+{
+ "skill_id": "ovos-skill-copyright-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-copyright-teacher",
+ "package_name": "ovos-skill-copyright-teacher",
+ "pip_spec": "ovos-skill-copyright-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Ophavsretslærer",
+ "description": "En tålmodig lærer i ophavsret, licenser og fri software: hvem ejer det, man laver, må jeg bruge det, public domain, Creative Commons og gratis eller fri – og svaret siger altid, hvor det gælder.",
+ "examples": [
+  "Lær mig om ophavsret",
+  "Lad os øve må jeg det",
+  "Hvad er public domain?",
+  "Må jeg bruge et CC BY-NC billede på en t-shirt, jeg sælger?",
+  "Hvor længe varer ophavsretten?",
+  "Hvad er forskellen på gratis og fri?"
+ ],
+ "tags": [
+  "emkay",
+  "education",
+  "copyright",
+  "licenses",
+  "creative-commons",
+  "public-domain",
+  "free-software",
+  "teacher",
+  "kids"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-copyright-teacher/main/icon.png"
+}

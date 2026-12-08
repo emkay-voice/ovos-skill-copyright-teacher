@@ -1,0 +1,108 @@
+"""The skill on a fake bus: a lesson, answers to questions asked of the whole
+assistant, and where the answers apply."""
+import pytest
+from ovos_utils.fakebus import FakeBus
+
+from ovos_skill_copyright_teacher import CopyrightTeacherSkill
+from ovos_skill_copyright_teacher.engines.may_i import MayI
+
+
+@pytest.fixture
+def skill(tmp_path):
+    CopyrightTeacherSkill.__del__ = lambda self: None
+    s = CopyrightTeacherSkill(bus=FakeBus(), skill_id="ovos-skill-copyright-teacher.test")
+    s.settings["learners_file"] = str(tmp_path / "learners.json")
+    s.initialize()
+    s.said, s.answers = [], []
+    s.speak = lambda text, *a, **k: s.said.append(text)
+    s.say = lambda text, *a, **k: s.said.append(text)
+
+    def get_response(dialog=None, *a, **k):
+        s.said.append(dialog)
+        return s.answers.pop(0) if s.answers else None
+    s.get_response = get_response
+    s.ask_yesno = lambda prompt, *a, **k: (s.said.append(prompt), s.answers.pop(0) if s.answers else None)[1]
+    s.wait_for_answer = lambda: s.answers.pop(0) if s.answers else None
+    s.gui = None
+    yield s
+    s.shutdown()
+
+
+def at(monkeypatch, lang, country):
+    monkeypatch.setattr(CopyrightTeacherSkill, "lang", property(lambda self: lang))
+    monkeypatch.setattr(CopyrightTeacherSkill, "country", lambda self: country)
+
+
+def ask(skill, question):
+    out = skill.answer_question(question)
+    return out["answer"] if out else None
+
+
+def test_may_i_in_danish_says_where(skill, monkeypatch):
+    at(monkeypatch, "da-DK", "dk")
+    a = ask(skill, "Må jeg bruge et CC BY-NC billede på t-shirts, jeg sælger?")
+    assert a.startswith("Groft sagt: nej.")
+    assert "i Danmark og resten af EU" in a and "ikke juridisk rådgivning" in a
+    a = ask(skill, "må jeg bruge et cc by billede på min fodboldklubs hjemmeside")
+    assert a.startswith("Groft sagt: ja.") and "hvem der har lavet det" in a
+
+
+def test_may_i_in_english_where_unknown(skill, monkeypatch):
+    at(monkeypatch, "en-US", "")
+    a = ask(skill, "Can I use a CC BY-SA song in a video I put on YouTube?")
+    assert a.startswith("In broad strokes: yes.") and "same licence" in a
+    assert "I don't know where you live" in a
+
+
+def test_how_long_by_country(skill, monkeypatch):
+    at(monkeypatch, "en-US", "in")
+    assert "In India" in ask(skill, "How long does copyright last?") and "60 years" in ask(skill, "how long does copyright last")
+    at(monkeypatch, "da-DK", "no")
+    assert "I Norge og resten af EØS" in ask(skill, "hvor længe varer ophavsretten")
+    at(monkeypatch, "da-DK", "")
+    assert "Jeg ved ikke, hvor du bor" in ask(skill, "hvor længe varer ophavsretten")
+
+
+def test_other_questions_are_left_to_others(skill, monkeypatch):
+    at(monkeypatch, "en-US", "us")
+    assert ask(skill, "what is the weather like") is None
+    assert ask(skill, "who wrote this book by the sea") is None
+    assert "Apache" in ask(skill, "what license do you have")
+
+
+def test_answers_in_a_lesson(skill, monkeypatch):
+    at(monkeypatch, "da-DK", "dk")
+    p = skill.engines["free_or_gratis"].generate("basic", 1)
+    read = lambda said: skill.parse_answer(said, p, "da-DK")
+    assert read("det er både gratis og fri") == "both"
+    assert read("hverken gratis eller fri") == "neither"
+    assert read("jeg tror det er gratis") == "gratis"
+    at(monkeypatch, "en-US", "us")
+    assert skill.parse_answer("it is free of charge", p, "en-US") == "gratis"
+    assert skill.parse_answer("free as in freedom", p, "en-US") == "free"
+    marks = skill.engines["cc_marks"].generate("four", 1)
+    assert skill.parse_answer("n c", marks, "en-US") == "nc"
+
+
+def test_a_danish_lesson(skill, monkeypatch):
+    from ovos_teacher_core.lesson import Lesson
+    at(monkeypatch, "da-DK", "dk")
+    skill.answers = ["jeg hedder Ida", "hun er elleve år"] + ["nej"] * 14
+    learner = skill._learner()
+    skill.run(Lesson(skill._teacher(), learner, "may_i"))
+    t = " ".join(x for x in skill.said if isinstance(x, str))
+    assert "Ida" in t and "Må du" in t and "resten af EU" in t
+
+
+def test_the_board_draws_the_licence(skill):
+    from ovos_skill_copyright_teacher import board
+    svg = board.svg({"title": "CC BY-NC 4.0 ?", "lines": ["…"], "drawing": {"license": "by_nc"}})
+    assert svg.count("<circle") >= 3 and ">BY<" in svg and ">NC<" in svg
+    assert board.marks_of({"license": "all_rights"}) == ["copy"]
+
+
+def test_may_i_problem_for_a_question():
+    e = MayI()
+    e.place = lambda: "us"
+    p = e.problem("song", "by_nd", "video")
+    assert p.answer == "no" and [s.key for s in p.steps][-1] == "where_license_country"

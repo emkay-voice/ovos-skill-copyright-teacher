@@ -1,0 +1,7 @@
+# cc_marks: the four marks, then CC0 with them.
+- id: four
+  grade: g4
+  params: {marks: [by, sa, nc, nd]}
+- id: with_cc0
+  grade: g6
+  params: {marks: [by, sa, nc, nd, cc0]}
