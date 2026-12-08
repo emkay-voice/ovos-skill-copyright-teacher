@@ -3,13 +3,15 @@
     python tools/make_guide.py            # the Markdown and the boards
     python tools/make_guide.py --pdf      # and the PDF (needs weasyprint and markdown)
 
-Every topic, its levels, a lesson as it goes with the boards as Emkay shows
-them, the mistakes it recognises, the curriculum map, the questions it
-answers and the sources of every rule are taken from the code, the tables in
-law/ and the English texts, so the guide says what the teacher really does.
-The chapters told in words – the introduction, how it teaches, accuracy,
-privacy and languages – are the hand-written files in docs/guide/ (00-…,
-01-…, 20-…); this script leaves those alone and writes the rest.
+A whole lesson as it goes, every topic on its own page (levels, examples
+with the answer and the "why", a lesson with the boards as Emkay shows them,
+the mistakes it recognises), the curriculum map, the questions it answers,
+the sources of every rule and a worksheet per level are taken from the code,
+the tables in law/ and the English texts, so the guide says what the teacher
+really does. The chapters told in words – the introduction, how it teaches,
+lesson plans, accuracy, privacy and languages – are the hand-written files in
+docs/guide/ (00-, 01-, 03-, 20-); this script leaves those alone and writes
+the rest.
 
 The examples are for a teacher in Denmark (the country comes from the
 assistant's location); the guide says so.
@@ -75,11 +77,11 @@ def write(path, text):
         f.write(text.rstrip() + "\n")
 
 
-def board_svg(b, name):
+def board_svg(b, name, up=""):
     os.makedirs(PICS, exist_ok=True)
     with open(join(PICS, f"{name}.svg"), "w", encoding="utf-8") as f:
         f.write(board.svg(b))
-    return f"boards/{name}.svg"
+    return f"{up}boards/{name}.svg"
 
 
 def said_answer(value):
@@ -87,30 +89,91 @@ def said_answer(value):
     return R.say(value, "answer")
 
 
-def lesson(eid, level):
+def run_lesson(eid, level, name, count, wrong_at, teacher_tag, child_tag):
     """A lesson as it goes – shown, done together, then alone, wrong the
-    typical way first – and up to three of its boards."""
+    typical way once (at answer ``wrong_at``) – as lines, and its boards."""
     t = teacher()
-    t.practice_count = 2
-    learner = t.progress.add("Ida", BY_ID[eid].level(level).grade)
-    session = Lesson(t, learner, eid, level=level, mode="lesson", count=2, seed=11)
+    t.practice_count = count
+    learner = t.progress.add(name, BY_ID[eid].level(level).grade)
+    session = Lesson(t, learner, eid, level=level, mode="lesson", count=count, seed=11)
     turn, asked, out, boards = session.start(), 0, [], []
     while True:
         for said, b in zip(turn.lines, turn.boards or [None] * len(turn.lines)):
-            out.append(f"> **Emkay:** {said}  ")
+            out.append(f"{teacher_tag} {said}  ")
             if b and b.get("drawing") and (not boards or b["title"] == boards[0]["title"]):
                 boards.append(b)
         if turn.done or not turn.expect:
             break
         p, asked = session.last_problem, asked + 1
-        value = next(iter(p.mistakes)) if asked == 2 and p.mistakes else p.answer
+        value = next(iter(p.mistakes)) if asked == wrong_at and p.mistakes else p.answer
         heard = said_answer(value)
-        out.append(f"> *Learner:* {heard}  ")
+        out.append(f"{child_tag} {cap(heard)}  ")
         turn = session.respond(heard)
+    return out, boards
+
+
+def picks_of(boards):
     shown = [b for b in boards if b.get("step", -1) >= 0]
-    picks = ([boards[0]] + [shown[i] for i in sorted({len(shown) // 2, len(shown) - 1})][-2:]) if shown \
+    return ([boards[0]] + [shown[i] for i in sorted({len(shown) // 2, len(shown) - 1})][-2:]) if shown \
         else boards[:1]
-    return out, [board_svg(b, f"{eid}-{level}-{n}") for n, b in enumerate(picks)]
+
+
+def lesson(eid, level):
+    """A topic's lesson, short – and up to three of its boards."""
+    out, boards = run_lesson(eid, level, "Ida", 2, 2, "> **Emkay:**", "> *Learner:*")
+    return out, [board_svg(b, f"{eid}-{level}-{n}", "../") for n, b in enumerate(picks_of(boards))]
+
+
+def why(p):
+    """What the teacher explains after a problem – without the line on where it holds."""
+    return " ".join(filter(None, (line("step_" + s.key, s.data) for s in p.steps
+                                  if not s.key.startswith("where_"))))
+
+
+def problems(e, level=None, n=4, start=0):
+    """Generated problems of an engine – different questions with different
+    explanations – at ``level`` (or every level in turn)."""
+    seen, out = set(), []
+    levels = [level] if level else [lv.id for lv in e.levels]
+    for seed in range(start, start + 200):
+        lvl = levels[seed % len(levels)]
+        p = e.generate(lvl, seed)
+        q = line("q_" + p.question, p.data)
+        if not q or q in seen or why(p) in seen:
+            continue
+        seen |= {q, why(p)}
+        out.append((q, p))
+        if len(out) == n:
+            break
+    return out
+
+
+def _expand(pattern):
+    """Every sentence of an intent line: "let's (practise|practice) (a|b)" → four."""
+    m = re.search(r"\(([^()]*)\)", pattern)
+    if not m:
+        return [re.sub(r"\s+", " ", pattern).strip()]
+    return [s for alt in m.group(1).split("|") for s in _expand(pattern[:m.start()] + alt + pattern[m.end():])]
+
+
+def _sentences():
+    with open(join(ROOT, "locale", LANG, "lesson.intent"), encoding="utf-8") as f:
+        return [s for ln in f if ln.strip() and not ln.startswith("#") for s in _expand(ln.strip())]
+
+
+SENTENCES = _sentences()
+
+
+def phrase(eid):
+    """What a learner says to start a lesson in the topic – the first sentence
+    of lesson.intent that picks it."""
+    found = [s for s in SENTENCES if SKILL.topic_in(s) == eid]
+    return next((s for s in found if s.startswith("let's practise")), found[0] if found else None)
+
+
+def grades(e):
+    g0, g1 = line("grade_" + e.grade_from), line("grade_" + e.grade_to)
+    return g0 if g0 == g1 else f"{g0} to {g1}"
 
 
 def mistakes_of(e):
@@ -132,43 +195,106 @@ def doc_of(e):
     return re.sub(r"\s+", " ", doc.strip()).replace("``", "`")
 
 
+def cap(s):
+    return s[:1].upper() + s[1:]
+
+
+def level_no(eid):
+    return next(n for n, (_, eids) in enumerate(LEVELS, 1) if eid in eids)
+
+
 def topic_page(e, n):
-    name = line(f"topic_{e.id}")
-    name = name[:1].upper() + name[1:]
-    out = [f"## {n}. {name}", "", doc_of(e), "",
-           f"**{FIT[e.voice_fit].capitalize()}.** Grades: {line('grade_' + e.grade_from)} to "
-           f"{line('grade_' + e.grade_to)}.", "", "| Level | Grade | Settings |", "|---|---|---|"]
+    start = phrase(e.id)
+    say = f" · say \"{start}\"" if start else ""
+    out = [f"# {n}. {cap(line(f'topic_{e.id}'))}", "",
+           f"*Level {level_no(e.id)} · {grades(e)} · {FIT[e.voice_fit]}{say}*", ""]
+    if line(f"intro_{e.id}"):
+        out += [f"> {line(f'intro_{e.id}')}", ""]
+    out += [doc_of(e), "", "| Level | Grade | Settings |", "|---|---|---|"]
     for lvl in e.levels:
         knobs = "; ".join(f"{k.replace('_', ' ')}: {', '.join(map(str, v)) if isinstance(v, list) else v}"
                           for k, v in lvl.params.items()) or "–"
         out.append(f"| {lvl.id.replace('_', ' ')} | {line('grade_' + lvl.grade)} | {knobs} |")
+    out += ["", "## Examples", "", "Generated by the teacher, as it says them – the question, the right answer "
+            "and what the teacher explains then:", ""]
+    for q, p in problems(e, n=5):
+        out += [f"> **Teacher:** {q}  ", f"> **Right answer:** {cap(said_answer(p.answer))}  ",
+                f"> **Then:** {why(p)}", ""]
+    if line(f"hint_{e.id}"):
+        out += [f"**Hint, when asked:** {line(f'hint_{e.id}')}", ""]
     said, pics = lesson(e.id, e.levels[min(1, len(e.levels) - 1)].id)
-    out += ["", "**A lesson, as it goes** (the learner's second answer is wrong on purpose):", "", *said, ""]
+    out += ["## A lesson, as it goes", "", "The learner's second answer is wrong on purpose:", "", *said, ""]
     if pics:
         out += ["**On the screen:**", "", " ".join(f"![]({p})" for p in pics), ""]
     mistakes = mistakes_of(e)
     if mistakes:
-        out += ["**Mistakes it recognises:**", ""] + [f"- *{k.replace('_', ' ')}* – \"{v}\"" for k, v in
-                                                     mistakes.items()] + [""]
+        out += ["## Mistakes it recognises", ""] + [f"- *{k.replace('_', ' ')}* – \"{v}\"" for k, v in
+                                                   mistakes.items()] + [""]
     return "\n".join(out)
 
 
-def topics_page():
-    out = ["# The topics", "", "The examples are for an assistant whose location is Denmark: every answer "
-           "says where it holds, and that comes from the assistant's own location.", ""]
+def topic_files():
+    """[(engine id, file name, number)] in the order of the levels."""
+    order = [eid for _, eids in LEVELS for eid in eids]
+    return [(eid, f"{n:02d}-{eid.replace('_', '-')}.md", n) for n, eid in enumerate(order, 1)]
+
+
+def topics_page(files):
+    out = ["# The topics", "", "Every topic, level by level. Each has its own page with what the teacher says to "
+           "start, examples with the right answer and what the teacher explains, a lesson as it goes with the "
+           "boards, and the mistakes it recognises – the material for a lesson or a worksheet.", "",
+           "The examples are for an assistant whose location is Denmark: every answer says where it holds, and "
+           "that comes from the assistant's own location.", ""]
     for title, eids in LEVELS:
-        out += [f"| {title} | Works | Grades |", "|---|---|---|"]
+        out += [f"## {title}", "", "| | Topic | Works | Grades |", "|---|---|---|---|"]
+        for eid, fname, n in files:
+            if eid in eids:
+                e = BY_ID[eid]
+                out.append(f"| {n} | [{cap(line('topic_' + eid))}](topics/{fname}) | {FIT[e.voice_fit]} | "
+                           f"{grades(e)} |")
+        out.append("")
+    return "\n".join(out)
+
+
+def transcript_page():
+    """A whole lesson in "May I?", as it really goes, with one wrong answer."""
+    eid, level = "may_i", "nc"
+    said, boards = run_lesson(eid, level, "Sofie", 3, 3, "**Teacher:**", "**Child:**")
+    pics = [board_svg(b, f"transcript-{n}") for n, b in enumerate(picks_of(boards))]
+    out = ["# A lesson, as it really goes", "",
+           f"A child in {line('grade_' + BY_ID[eid].level(level).grade)} doing *{line('topic_' + eid)}*, on an "
+           "assistant whose location is Denmark: first the teacher shows one, then they do one together, then "
+           "the child practises. The child gets one wrong on purpose here, to show what the teacher does then. "
+           "Nothing in this transcript is written by hand: it is the teacher's own output.", "", *said, ""]
+    if pics:
+        out += ["What the screen shows along the way:", "", " ".join(f"![]({p})" for p in pics), ""]
+    return "\n".join(out)
+
+
+def worksheets_page():
+    """One worksheet per level, from the teacher's own questions, with the key at the end."""
+    out = ["# Worksheets", "", "One sheet per level, made from the teacher's own questions. Tick an answer and "
+           "write why – the why is the lesson. The answers, with what the teacher explains, are at the end of "
+           "the chapter. Good after a lesson with Emkay, or as the start of a talk in class. The answers are for "
+           "an assistant in Denmark – mostly they hold everywhere, but the time it takes for a book to become "
+           "free does not.", ""]
+    keys = []
+    for (title, eids), level in zip(LEVELS, range(1, 5)):
+        out += [f"## {title}", "", "*Name: ______________________*", ""]
+        rows, n = [], 0
         for eid in eids:
             e = BY_ID[eid]
-            out.append(f"| {line('topic_' + eid)} | {FIT[e.voice_fit]} | "
-                       f"{line('grade_' + e.grade_from)} – {line('grade_' + e.grade_to)} |")
+            per = 4 if len(eids) <= 3 else 3 if len(eids) <= 5 else 2
+            for q, p in problems(e, n=per, start=100):
+                n += 1
+                boxes = " ".join(f"☐ {cap(said_answer(c))}" for c in p.choices)
+                out.append(f"{n}. {q}  \n   {boxes}  \n   Why? ________________________________________")
+                rows.append((n, cap(said_answer(p.answer)), why(p)))
         out.append("")
-    n = 0
-    for title, eids in LEVELS:
-        out += [f"# {title}", ""]
-        for eid in eids:
-            n += 1
-            out += [topic_page(BY_ID[eid], n), ""]
+        keys.append((title, rows))
+    out += ["## The answers", ""]
+    for title, rows in keys:
+        out += [f"### {title}", ""] + [f"{n}. **{a}** – {w}" for n, a, w in rows] + [""]
     return "\n".join(out)
 
 
@@ -248,16 +374,21 @@ def sources_page():
     return "\n".join(out)
 
 
-def index():
-    hand = sorted(f for f in os.listdir(GUIDE) if re.match(r"(0\d|2\d)-.*\.md$", f))
-    made = ["10-topics.md", "11-curriculum-map.md", "12-questions.md", "13-sources.md"]
+def chapters():
+    return sorted(f for f in os.listdir(GUIDE) if re.match(r"\d\d-.*\.md$", f))
+
+
+def index(files):
     titles = {}
-    for f in hand + made:
+    for f in chapters():
         with open(join(GUIDE, f), encoding="utf-8") as fh:
             titles[f] = fh.readline().lstrip("# ").strip()
     out = ["# Emkay's copyright teacher – a guide for teachers and parents", "",
            "**[Download the whole guide as a PDF](emkay-copyright-teacher-guide.pdf)** – or read it here:", ""]
-    out += [f"{n}. [{titles[f]}]({f})" for n, f in enumerate(sorted(titles), 1)]
+    for n, f in enumerate(titles, 1):
+        out.append(f"{n}. [{titles[f]}]({f})")
+        if f == "10-topics.md":
+            out += [f"   - [{cap(line('topic_' + eid))}](topics/{fname})" for eid, fname, _ in files]
     out += ["", "Most of this guide is made from the teacher itself by "
             "[`tools/make_guide.py`](../../tools/make_guide.py), so it says what the teacher really does. "
             "The chapters told in words are the hand-written files here."]
@@ -280,11 +411,16 @@ blockquote, tr, img { page-break-inside: avoid; }
 """
 
 
-def build_pdf():
+def build_pdf(files):
     import markdown
     from weasyprint import HTML
-    files = [join(GUIDE, f) for f in sorted(os.listdir(GUIDE)) if re.match(r"\d\d-.*\.md$", f)]
-    text = "\n\n".join(open(f, encoding="utf-8").read() for f in files)
+    parts = []
+    for f in chapters():
+        parts.append(join(GUIDE, f))
+        if f == "10-topics.md":
+            parts += [join(GUIDE, "topics", fname) for _, fname, _ in files]
+    text = "\n\n".join(open(f, encoding="utf-8").read() for f in parts)
+    text = re.sub(r"\]\((topics/)?[^)]+\.md\)", "]()", text).replace("](../boards/", "](boards/")
     html = markdown.markdown(text, extensions=["tables"])
     out = join(GUIDE, "emkay-copyright-teacher-guide.pdf")
     HTML(string=f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{html}</body></html>",
@@ -297,12 +433,18 @@ if __name__ == "__main__":
     ap.add_argument("--pdf", action="store_true", help="also write the PDF")
     args = ap.parse_args()
     shutil.rmtree(PICS, ignore_errors=True)
-    write(join(GUIDE, "10-topics.md"), topics_page())
+    shutil.rmtree(join(GUIDE, "topics"), ignore_errors=True)
+    files = topic_files()
+    write(join(GUIDE, "02-a-lesson-transcript.md"), transcript_page())
+    for eid, fname, n in files:
+        write(join(GUIDE, "topics", fname), topic_page(BY_ID[eid], n))
+    write(join(GUIDE, "10-topics.md"), topics_page(files))
     write(join(GUIDE, "11-curriculum-map.md"), map_page())
     write(join(GUIDE, "12-questions.md"), questions_page())
     write(join(GUIDE, "13-sources.md"), sources_page())
-    write(join(GUIDE, "README.md"), index())
+    write(join(GUIDE, "14-worksheets.md"), worksheets_page())
+    write(join(GUIDE, "README.md"), index(files))
     print("wrote", GUIDE)
     if args.pdf:
-        build_pdf()
+        build_pdf(files)
     SKILL.shutdown()
