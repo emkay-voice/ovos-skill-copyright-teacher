@@ -134,9 +134,9 @@ def test_the_inspector_names_the_last_skill(skill, monkeypatch):
 def test_compatibility_in_the_pipeline(skill, monkeypatch):
     at(monkeypatch, "en-US", "us")
     a = ask(skill, "May I use Apache 2.0 code in a GPL 2 only project?")
-    assert a.startswith("In broad strokes: no.") and "patent" in a
-    assert ask(skill, "can I use LGPL code in a closed program").startswith("In broad strokes: yes.")
+    assert a.startswith("No.") and "patent" in a and "not legal advice" in a
+    assert ask(skill, "can I use LGPL code in a closed program").startswith("Yes")
     at(monkeypatch, "da-DK", "dk")
     assert ask(skill, "må jeg bruge mit billede i et lukket program") is None   # "mit" is "my" in Danish
-    assert ask(skill, "må jeg bruge kode under mit licensen i et gpl 3 projekt").startswith("Groft sagt: ja.")
+    assert ask(skill, "må jeg bruge kode under mit licensen i et gpl 3 projekt").startswith("Ja.")
     assert "over nettet" in ask(skill, "hvad er agpl")

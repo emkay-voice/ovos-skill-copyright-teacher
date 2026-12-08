@@ -124,6 +124,15 @@ from the 1st of January after); films, anonymous works, government works and
 the like have rules of their own. Laws change: the tables are dated so they
 can be checked again.
 
+## For teachers and parents
+
+[A guide for teachers and parents](docs/guide/README.md) – every topic and
+level, a lesson as it goes with the boards, the curriculum map, the questions
+it answers, and the sources of every rule – also as a
+[PDF](docs/guide/emkay-copyright-teacher-guide.pdf). Most of it is made from
+the teacher itself by `tools/make_guide.py`, so it says what the teacher
+really does.
+
 ## Settings
 
 The control panel has the shared teacher page: learners and their progress

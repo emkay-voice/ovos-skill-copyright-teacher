@@ -327,7 +327,8 @@ class CopyrightTeacherSkill(TeacherSkill):
         compat = self.compat_in(said)
         if compat:
             p = self.engines["compatibility"].problem(*compat)
-            lines = [r.line("qa_may_i_" + p.answer)] + [r.line("step_" + s.key, s.data) for s in p.steps[1:]]
+            # the reason starts with yes or no itself
+            lines = [r.line("step_" + s.key, s.data) for s in p.steps[1:]]
             return {"answer": " ".join(lines + [r.line("qa_not_advice")]), "conf": CONF_MAY_I,
                     "offer": "qa_offer_practise", "offer_data": {}, "engine": "compatibility"}
         lic = self.license_in(said)
