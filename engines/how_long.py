@@ -54,8 +54,8 @@ class HowLong(PlaceEngine):
             steps.append(Step("us_published", data))
         elif rule.get("died_before") and died < rule["died_before"]:
             steps.append(Step("old_rule", data))
-        steps.append(Step("free_year", data))
         free = law.is_free(region, died, year, published)
+        steps.append(Step("free_since" if free else "free_year", data))
         steps.append(Step("is_free" if free else "not_free_yet", data))
         p = Problem(question="how_long", data=data, answer=YES if free else NO, kind=CHOICE,
                     choices=[YES, NO], display=f"† {died}", steps=steps,
