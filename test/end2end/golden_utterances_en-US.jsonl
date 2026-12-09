@@ -1,0 +1,18 @@
+{"utterance": "show me all the copyright examples", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "demo.intent", "machine_generated": true}
+{"utterance": "show all licence examples", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "demo.intent", "machine_generated": true}
+{"utterance": "show me all the license examples", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "demo.intent", "machine_generated": true}
+{"utterance": "what are you made of", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "inspect_all.intent", "machine_generated": true}
+{"utterance": "which licences do you have", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "inspect_all.intent", "machine_generated": true}
+{"utterance": "which licenses do your packages have", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "inspect_all.intent", "machine_generated": true}
+{"utterance": "which licence does the skill you just used have", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "inspect_last.intent", "machine_generated": true}
+{"utterance": "which license does the program i just used have", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "inspect_last.intent", "machine_generated": true}
+{"utterance": "what licence does the last skill have", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "inspect_last.intent", "machine_generated": true}
+{"utterance": "teach me about copyright", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "teach me licences", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "teach me about licenses", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "give me some copyright questions", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "quick.intent", "machine_generated": true}
+{"utterance": "give me questions about copyright", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "quick.intent", "machine_generated": true}
+{"utterance": "give me some licence questions", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "quick.intent", "machine_generated": true}
+{"utterance": "copyright quiz", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "quiz.intent", "machine_generated": true}
+{"utterance": "licence quiz", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "quiz.intent", "machine_generated": true}
+{"utterance": "license quiz", "lang": "en-US", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "quiz.intent", "machine_generated": true}

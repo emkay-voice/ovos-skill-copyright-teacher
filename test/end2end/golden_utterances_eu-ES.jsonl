@@ -1,0 +1,18 @@
+{"utterance": "erakutsi egile eskubideen adibide guztiak", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "demo.intent", "machine_generated": true}
+{"utterance": "erakutsi lizentzien adibide guztiak", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "demo.intent", "machine_generated": true}
+{"utterance": "erakutsi egile eskubideen irakaslearen adibide guztiak", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "demo.intent", "machine_generated": true}
+{"utterance": "zerez eginda zaude", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "inspect_all.intent", "machine_generated": true}
+{"utterance": "zer lizentzia dituzu", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "inspect_all.intent", "machine_generated": true}
+{"utterance": "zer lizentzia dituzte zure paketeek", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "inspect_all.intent", "machine_generated": true}
+{"utterance": "zer lizentzia du erabili berri duzun skill-ak", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "inspect_last.intent", "machine_generated": true}
+{"utterance": "zer lizentzia du erabili berri dudan skill-ak", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "inspect_last.intent", "machine_generated": true}
+{"utterance": "zein da azken skill-aren lizentzia", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "inspect_last.intent", "machine_generated": true}
+{"utterance": "irakatsi egile eskubideak", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "irakatsi lizentziak", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "irakatsi creative commons", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "egin galdera batzuk egile eskubideei buruz", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "quick.intent", "machine_generated": true}
+{"utterance": "egin zenbait galdera lizentziei buruz", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "quick.intent", "machine_generated": true}
+{"utterance": "praktika azkarra egile eskubideak", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "quick.intent", "machine_generated": true}
+{"utterance": "egile eskubideen galdetegia", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "quiz.intent", "machine_generated": true}
+{"utterance": "lizentzien galdetegia", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "quiz.intent", "machine_generated": true}
+{"utterance": "egin dezagun egile eskubideen galdetegi bat", "lang": "eu-ES", "skill_id": "ovos-skill-copyright-teacher.emkay-voice", "intent_label": "quiz.intent", "machine_generated": true}
