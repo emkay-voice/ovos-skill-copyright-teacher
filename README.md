@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> Copyright Teacher
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-copyright-teacher/main/icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> Copyright Teacher
 
 > **Alpha** – built and being tried out, not yet used day to day. It may
 > still change a lot.
@@ -59,7 +59,7 @@ drawing or a story; a licence (all rights reserved, public domain, CC0 and the
 six Creative Commons licences); and something to do with it (the class blog,
 the football club's website, your own version, music in a video, t-shirts you
 sell, a game you sell). The answer and the explanation follow from a table of
-what each licence allows ([law/licenses.yaml](law/licenses.yaml)).
+what each licence allows ([law/licenses.yaml](https://github.com/emkay-voice/ovos-skill-copyright-teacher/blob/main/law/licenses.yaml)).
 
 ## The board
 
@@ -101,7 +101,7 @@ Berne Convention) and, in Europe, by EU directives. So:
   speaks English may live in Ireland, the USA or India.
 - The **region** is found from the country: Denmark → the EU, Norway → the
   EEA, and the USA, the UK, Canada, Japan … each on its own
-  ([law/places.yaml](law/places.yaml)).
+  ([law/places.yaml](https://github.com/emkay-voice/ovos-skill-copyright-teacher/blob/main/law/places.yaml)).
 - **Every answer says where it holds**: "in Denmark and the rest of the EU",
   "in the USA". Creative Commons licences read the same everywhere; how long
   copyright lasts doesn't.
@@ -116,8 +116,8 @@ questions asked of the assistant say so.
 ## Where the rules come from
 
 Every rule in the tables – licences, countries, software licences and their
-compatibility ([law/software.yaml](law/software.yaml)), and the history
-([law/history.yaml](law/history.yaml)) – has a source – the licence's own legal text, the
+compatibility ([law/software.yaml](https://github.com/emkay-voice/ovos-skill-copyright-teacher/blob/main/law/software.yaml)), and the history
+([law/history.yaml](https://github.com/emkay-voice/ovos-skill-copyright-teacher/blob/main/law/history.yaml)) – has a source – the licence's own legal text, the
 EU directive, the country's law – and the date it was last checked against
 it. Only the general rule is there (a known author's work: life + N years,
 from the 1st of January after); films, anonymous works, government works and
@@ -126,10 +126,10 @@ can be checked again.
 
 ## For teachers and parents
 
-[A guide for teachers and parents](docs/guide/README.md) – every topic and
+[A guide for teachers and parents](https://github.com/emkay-voice/ovos-skill-copyright-teacher/blob/main/docs/guide/README.md) – every topic and
 level, a lesson as it goes with the boards, the curriculum map, the questions
 it answers, and the sources of every rule – also as a
-[PDF](docs/guide/emkay-copyright-teacher-guide.pdf). Most of it is made from
+[PDF](https://github.com/emkay-voice/ovos-skill-copyright-teacher/blob/main/docs/guide/emkay-copyright-teacher-guide.pdf). Most of it is made from
 the teacher itself by `tools/make_guide.py`, so it says what the teacher
 really does.
 
