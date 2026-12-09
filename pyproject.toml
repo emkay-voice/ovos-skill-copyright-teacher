@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-copyright-teacher"
-version = "0.1.0a4"
+version = "0.1.0a5"
 description = "A patient teacher of copyright, licences and free software: who owns what you make, \"may I use it?\" worked out from the licence, public domain, Creative Commons and gratis vs. free – always saying where the answer applies. Made for Emkay, works on any OpenVoiceOS."
 readme = "README.md"
 license = {text = "Apache-2.0"}
