@@ -3,7 +3,7 @@ assistant, and where the answers apply."""
 import pytest
 from ovos_utils.fakebus import FakeBus
 
-from ovos_skill_copyright_teacher import CopyrightTeacherSkill
+from ovos_skill_copyright_teacher import CopyrightTeacherSkill, board
 from ovos_skill_copyright_teacher.engines.may_i import MayI
 
 
@@ -35,7 +35,7 @@ def at(monkeypatch, lang, country):
 
 def ask(skill, question):
     out = skill.answer_question(question)
-    return out["answer"] if out else None
+    return out.said if out else None
 
 
 def test_may_i_in_danish_says_where(skill, monkeypatch):
@@ -140,3 +140,27 @@ def test_compatibility_in_the_pipeline(skill, monkeypatch):
     assert ask(skill, "må jeg bruge mit billede i et lukket program") is None   # "mit" is "my" in Danish
     assert ask(skill, "må jeg bruge kode under mit licensen i et gpl 3 projekt").startswith("Ja.")
     assert "over nettet" in ask(skill, "hvad er agpl")
+
+
+def test_the_country_is_teacher_cores_place(skill, monkeypatch):
+    """mycroft.conf's location – and OpenVoiceOS' default (Lawrence, Kansas) is nobody's."""
+    for loc, country in (({"city": {"name": "Helsingør", "state": {"code": "84", "country": {"code": "DK"}}}}, "dk"),
+                         ({"city": {"name": "Lawrence", "state": {"code": "KS", "country": {"code": "US"}}}}, ""),
+                         ({}, "")):
+        monkeypatch.setattr(CopyrightTeacherSkill, "location", property(lambda self, loc=loc: loc))
+        assert skill.country() == country, loc
+
+
+def test_an_answer_has_its_marks_and_offers_practice(skill, monkeypatch):
+    """teacher-core's Answer: a line per part, the licence's marks beside them, then_learn on yes."""
+    at(monkeypatch, "da-DK", "dk")
+    a = skill.answer_question("Må jeg bruge et CC BY-NC billede på t-shirts, jeg sælger?")
+    assert len(a.lines) > 2 and a.drawing["license"] == "by_nc" and a.then == "learn"
+    assert board.marks_of(a.drawing) == ["by", "nc"]
+    started = []
+    skill._learner = lambda *x, **k: {"name": "ida", "grade": "g5"}
+    skill.run = lambda session: started.append(session.engine.id)
+    skill.ask_yesno = lambda *x, **k: "yes"
+    skill.show_board = lambda b: None
+    skill.say_answer(a)
+    assert started == ["may_i"]

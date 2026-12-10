@@ -21,6 +21,7 @@ The law is explained in broad strokes, never as legal advice.
 import re
 from os.path import dirname, join
 
+from ovos_teacher_core.answer import Answer
 from ovos_teacher_core.lesson import Lesson
 from ovos_teacher_core.skill import TeacherSkill
 from ovos_teacher_core.speech import Renderer, find_file, lang_dir
@@ -93,11 +94,11 @@ class CopyrightTeacherSkill(TeacherSkill):
 
     # ---- where the assistant is ------------------------------------------------
     def country(self) -> str:
-        """The country code from mycroft.conf's location ("" when there is none)."""
-        try:
-            return law.country_from_config(self.config_core)
-        except Exception:
-            return ""
+        """The country code from mycroft.conf's location, lower case – "" when
+        nobody chose a place (teacher-core's place(): OpenVoiceOS' default
+        location isn't anybody's)."""
+        place = self.place()
+        return place.country.lower() if place and place.country else ""
 
     # ---- how values are said and written ------------------------------------------
     def _words(self, lang) -> Renderer:
@@ -215,7 +216,7 @@ class CopyrightTeacherSkill(TeacherSkill):
 
     def offer_lesson(self, r, eid):
         if self.ask_yesno(r.line("qa_offer_practise")) == "yes":
-            self.after_answer({"engine": eid})
+            self.then_learn({"offer_data": {"eid": eid}})
 
     # ---- answers -------------------------------------------------------------------
     def _phrases(self, name, lang=None):
@@ -317,56 +318,67 @@ class CopyrightTeacherSkill(TeacherSkill):
                 return work
         return "song" if self._found(said, "video") else "picture"
 
+    def _answer(self, lines, conf, eid, drawing=None) -> Answer:
+        """An answer (teacher-core's Answer), a line on the board for each part
+        – the rule, where it applies, "not legal advice" – and "shall we
+        practise it?" afterwards (then_learn)."""
+        r = self._teacher().renderer
+        a = Answer(r.line("topic_" + eid) if r.has("topic_" + eid) else r.line("subject"), conf=conf,
+                   drawing=drawing)
+        for line in lines:
+            a.add(line)
+        a.offer, a.then, a.offer_data = "qa_offer_practise", "learn", {"eid": eid}
+        return a
+
     def answer_question(self, utterance):
         said = _norm(utterance)
         r = self._teacher().renderer
         for kind, eid in ABOUT.items():
             if self._found(said, f"about_{kind}"):
-                return {"answer": " ".join(self.about(kind, r)), "conf": CONF_ABOUT, "offer": "qa_offer_practise",
-                        "offer_data": {}, "engine": eid}
+                return self._answer(self.about(kind, r), CONF_ABOUT, eid)
         compat = self.compat_in(said)
         if compat:
             p = self.engines["compatibility"].problem(*compat)
             # the reason starts with yes or no itself
-            lines = [r.line("step_" + s.key, s.data) for s in p.steps[1:]]
-            return {"answer": " ".join(lines + [r.line("qa_not_advice")]), "conf": CONF_MAY_I,
-                    "offer": "qa_offer_practise", "offer_data": {}, "engine": "compatibility"}
+            lines = [r.pair("step_" + s.key, s.data) for s in p.steps[1:]]
+            return self._answer(lines + [r.pair("qa_not_advice")], CONF_MAY_I, "compatibility", p.drawing)
         lic = self.license_in(said)
         if lic:
             work = self.work_in(said)
             action = self.action_in(said, work) if self._found(said, "may") else None
             if action and action in law.FITS[work]:
                 p = self.engines["may_i"].problem(work, lic, action)
-                lines = [r.line("qa_may_i_" + p.answer)]
-                lines += [r.line("step_" + s.key, s.data) for s in p.steps]
-                lines.append(r.line("qa_not_advice"))
+                lines = [r.pair("qa_may_i_" + p.answer)]
+                lines += [r.pair("step_" + s.key, s.data) for s in p.steps]
+                lines.append(r.pair("qa_not_advice"))
             else:
                 p = self.engines["may_i"].problem(work, lic, "class_blog")
-                lines = [r.line("step_means_" + lic), r.line("step_" + p.steps[-1].key, p.steps[-1].data)]
-            return {"answer": " ".join(lines), "conf": CONF_MAY_I, "offer": "qa_offer_practise",
-                    "offer_data": {}, "engine": "may_i"}
+                lines = [r.pair("step_means_" + lic), r.pair("step_" + p.steps[-1].key, p.steps[-1].data)]
+            # the licence's marks (BY, NC, SA …) beside the text
+            return self._answer(lines, CONF_MAY_I, "may_i", {"license": lic, "work": work})
         return None
 
     def about(self, kind: str, r) -> list:
+        """[(said, written)] about a word: copyright, public domain, how long …"""
         country = self.country()
         if kind in ("how_long", "public_domain"):
-            lines = [r.line("qa_about_public_domain")] if kind == "public_domain" else []
+            lines = [r.pair("qa_about_public_domain")] if kind == "public_domain" else []
             if law.known(country):
                 term = law.REGIONS[law.region_of(country)]["term"]
-                lines.append(r.line("qa_how_long", {"where": country, "term": term}))
+                lines.append(r.pair("qa_how_long", {"where": country, "term": term}))
             else:
-                lines.append(r.line("qa_how_long_unknown"))
-            return lines + [r.line("qa_not_advice")]
+                lines.append(r.pair("qa_how_long_unknown"))
+            return lines + [r.pair("qa_not_advice")]
         if kind == "made_of":
             return self.inspection(r)[0]
-        lines = [r.line("qa_about_" + kind)]
+        lines = [r.pair("qa_about_" + kind)]
         if kind == "copyright":
-            lines.append(r.line(f"step_where_berne_{law.where_kind(country)}", {"where": country}))
+            lines.append(r.pair(f"step_where_berne_{law.where_kind(country)}", {"where": country}))
         return lines
 
-    def after_answer(self, data):
+    def then_learn(self, data):
         """Yes to "shall we practise it?": a lesson in that topic."""
-        eid = data.get("engine")
-        learner = self._learner()
-        if learner and eid in self.engines:
+        eid = (data.get("offer_data") or {}).get("eid")
+        learner = self._learner() if eid in self.engines else None
+        if learner:
             self.run(Lesson(self._teacher(), learner, eid))

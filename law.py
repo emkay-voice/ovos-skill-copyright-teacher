@@ -33,16 +33,6 @@ EEA = sorted(c for c, r in COUNTRIES.items() if r == "eea")
 
 # ---- where the assistant is ----------------------------------------------------
 
-def country_from_config(config) -> str:
-    """The country code from mycroft.conf's location, lower case – or "" when
-    there is none. The teacher's language says nothing about the country."""
-    try:
-        code = config["location"]["city"]["state"]["country"]["code"]
-    except (KeyError, TypeError):
-        return ""
-    return str(code or "").strip().lower()
-
-
 def region_of(country: str) -> str:
     """The region whose rules apply: "eu", "eea", "us" … or "berne" (the
     international minimum) for a country the table doesn't know."""

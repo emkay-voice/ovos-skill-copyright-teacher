@@ -69,13 +69,11 @@ def test_every_country_has_a_region_and_a_name():
             assert f"\n{code}," in "\n" + names, (lang, code)
 
 
-def test_the_region_comes_from_mycroft_conf():
-    conf = {"location": {"city": {"state": {"country": {"code": "DK", "name": "Denmark"}}}}}
-    assert law.country_from_config(conf) == "dk"
+def test_the_region_comes_from_the_country():
     assert law.region_of("dk") == "eu" and law.where_kind("dk") == "eu"
     assert law.where_kind("no") == "eea"
     assert law.where_kind("us") == "country"
-    assert law.country_from_config({}) == "" and law.where_kind("") == "unknown"
+    assert law.where_kind("") == "unknown"
     assert law.where_kind("fo") == "unknown"       # not in the table: careful answers
 
 

@@ -98,7 +98,8 @@ Berne Convention) and, in Europe, by EU directives. So:
 
 - The **country** comes from the assistant's location in `mycroft.conf`
   (`location.city.state.country.code`) – not from the language: someone who
-  speaks English may live in Ireland, the USA or India.
+  speaks English may live in Ireland, the USA or India. OpenVoiceOS' default
+  location (Lawrence, Kansas) counts as not set: nobody chose it.
 - The **region** is found from the country: Denmark → the EU, Norway → the
   EEA, and the USA, the UK, Canada, Japan … each on its own
   ([law/places.yaml](https://github.com/emkay-voice/ovos-skill-copyright-teacher/blob/main/law/places.yaml)).
