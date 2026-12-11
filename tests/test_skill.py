@@ -152,10 +152,10 @@ def test_the_country_is_teacher_cores_place(skill, monkeypatch):
 
 
 def test_an_answer_has_its_marks_and_offers_practice(skill, monkeypatch):
-    """teacher-core's Answer: a line per part, the licence's marks beside them, then_learn on yes."""
+    """teacher-core's Answer: a line per part, the licence's marks beside them, then_lesson on yes."""
     at(monkeypatch, "da-DK", "dk")
     a = skill.answer_question("Må jeg bruge et CC BY-NC billede på t-shirts, jeg sælger?")
-    assert len(a.lines) > 2 and a.drawing["license"] == "by_nc" and a.then == "learn"
+    assert len(a.lines) > 2 and a.drawing["license"] == "by_nc" and a.then == "lesson"
     assert board.marks_of(a.drawing) == ["by", "nc"]
     started = []
     skill._learner = lambda *x, **k: {"name": "ida", "grade": "g5"}

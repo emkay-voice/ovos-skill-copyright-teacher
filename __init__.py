@@ -22,7 +22,6 @@ import re
 from os.path import dirname, join
 
 from ovos_teacher_core.answer import Answer
-from ovos_teacher_core.lesson import Lesson
 from ovos_teacher_core.skill import TeacherSkill
 from ovos_teacher_core.speech import Renderer, find_file, lang_dir
 from ovos_utils import classproperty
@@ -216,7 +215,7 @@ class CopyrightTeacherSkill(TeacherSkill):
 
     def offer_lesson(self, r, eid):
         if self.ask_yesno(r.line("qa_offer_practise")) == "yes":
-            self.then_learn({"offer_data": {"eid": eid}})
+            self.then_lesson({"offer_data": {"eid": eid}})
 
     # ---- answers -------------------------------------------------------------------
     def _phrases(self, name, lang=None):
@@ -321,13 +320,13 @@ class CopyrightTeacherSkill(TeacherSkill):
     def _answer(self, lines, conf, eid, drawing=None) -> Answer:
         """An answer (teacher-core's Answer), a line on the board for each part
         – the rule, where it applies, "not legal advice" – and "shall we
-        practise it?" afterwards (then_learn)."""
+        practise it?" afterwards (teacher-core's then_lesson)."""
         r = self._teacher().renderer
         a = Answer(r.line("topic_" + eid) if r.has("topic_" + eid) else r.line("subject"), conf=conf,
                    drawing=drawing)
         for line in lines:
             a.add(line)
-        a.offer, a.then, a.offer_data = "qa_offer_practise", "learn", {"eid": eid}
+        a.offer, a.then, a.offer_data = "qa_offer_practise", "lesson", {"eid": eid}
         return a
 
     def answer_question(self, utterance):
@@ -375,10 +374,3 @@ class CopyrightTeacherSkill(TeacherSkill):
         if kind == "copyright":
             lines.append(r.pair(f"step_where_berne_{law.where_kind(country)}", {"where": country}))
         return lines
-
-    def then_learn(self, data):
-        """Yes to "shall we practise it?": a lesson in that topic."""
-        eid = (data.get("offer_data") or {}).get("eid")
-        learner = self._learner() if eid in self.engines else None
-        if learner:
-            self.run(Lesson(self._teacher(), learner, eid))
