@@ -162,6 +162,32 @@ The control panel has the shared teacher page: learners and their progress
 time to think and "Answer questions". The country is the assistant's own
 location.
 
+## Without the control panel
+
+The settings are in `~/.config/mycroft/skills/ovos-skill-copyright-teacher.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `practice_count` | `6` | Questions or problems per lesson, 3–20 |
+| `explain` | `"normal"` | `"normal"`: a level the learner already knows starts with one done together. `"short"`: straight to practice |
+| `answer_seconds` | `60` | How long the teacher waits for an answer before asking again, 20–300 seconds |
+| `answer_questions` | `true` | Answer questions about the subject when they're asked of the assistant, before Wikipedia and others, and offer to show more |
+| `show_board` | `true` | Write on the screen while the teacher talks |
+| `demo_pause` | `2` | "Show me all the examples": the pause between them, in seconds |
+| `learners_file` | not set | Another file for the learners and their progress than the one all the teachers share |
+
+For example, shorter lessons, and more time to think:
+
+```json
+{
+  "practice_count": 4,
+  "answer_seconds": 120
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your lines inside its `{ }` and keep
+the rest. Changes work from the next lesson; restart OpenVoiceOS after changing `learners_file`.
+
 ## Languages
 
 All 14 of Emkay's languages: Danish and English, written by hand, and
