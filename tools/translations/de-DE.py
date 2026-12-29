@@ -560,7 +560,7 @@ COUNTRIES = {
 }
 SKILL = {
     "name": "Urheberrechtslehrer",
-    "description": "Ein geduldiger Lehrer für Urheberrecht, Lizenzen und freie Software: wem gehört, was man macht, darf ich es verwenden, gemeinfrei, Creative Commons und kostenlos oder frei – und jede Antwort sagt, wo sie gilt.",
+    "description": "Ein geduldiger Lehrer für Urheberrecht, Lizenzen und freie Software: wem gehört, was man macht, darf ich es verwenden, gemeinfrei, Creative Commons und kostenlos oder frei – und jede Antwort sagt, wo sie gilt. Die Texte sind noch nicht von Fachleuten geprüft.",
     "examples": ["Bring mir etwas über Urheberrecht bei", "Was ist gemeinfrei?", "Wie lange gilt das Urheberrecht?",
                  "Was ist Copyleft?", "Woraus bist du gemacht?"],
 }

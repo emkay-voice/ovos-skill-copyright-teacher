@@ -3,6 +3,9 @@
 > **Alpha** – built and being tried out, not yet used day to day. It may
 > still change a lot.
 
+> **Not reviewed by professionals** – none of the texts have been read through
+> by teachers or other professionals yet. Corrections are very welcome as an issue.
+
 A patient teacher of copyright, licences and free software: who owns what you
 make, "may I use it?", public domain, Creative Commons and gratis vs. free –
 and every answer says where it applies. Made for [Emkay](https://emkay.ai),

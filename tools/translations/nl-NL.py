@@ -508,7 +508,7 @@ COUNTRIES = {
 }
 SKILL = {
     "name": "Auteursrechtleraar",
-    "description": "Een geduldige leraar in auteursrecht, licenties en vrije software: van wie is wat je maakt, mag ik het gebruiken, publiek domein, Creative Commons en gratis of vrij – en elk antwoord zegt waar het geldt.",
+    "description": "Een geduldige leraar in auteursrecht, licenties en vrije software: van wie is wat je maakt, mag ik het gebruiken, publiek domein, Creative Commons en gratis of vrij – en elk antwoord zegt waar het geldt. De teksten zijn nog niet nagekeken door vakmensen.",
     "examples": ["Leer me iets over auteursrecht", "Wat is het publieke domein?", "Hoe lang duurt het auteursrecht?", "Wat is copyleft?", "Waar ben je van gemaakt?"],
 }
 PANEL = {

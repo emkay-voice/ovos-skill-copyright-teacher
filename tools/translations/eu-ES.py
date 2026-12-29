@@ -516,7 +516,7 @@ COUNTRIES = {
 }
 SKILL = {
     "name": "Egile eskubideen irakaslea",
-    "description": "Egile eskubideen, lizentzien eta software librearen irakasle pazientea: norena den egiten duzuna, erabil dezakezun, domeinu publikoa, Creative Commons, doakoa ala librea – eta erantzun bakoitzak non balio duen esaten du.",
+    "description": "Egile eskubideen, lizentzien eta software librearen irakasle pazientea: norena den egiten duzuna, erabil dezakezun, domeinu publikoa, Creative Commons, doakoa ala librea – eta erantzun bakoitzak non balio duen esaten du. Testuak oraindik ez dituzte profesionalek berrikusi.",
     "examples": ["Irakatsi egile eskubideak", "Zer da domeinu publikoa?", "Zenbat irauten dute egile eskubideek?", "Zer da copyleft?", "Zerez eginda zaude?"],
 }
 PANEL = {

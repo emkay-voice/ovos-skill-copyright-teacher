@@ -317,7 +317,7 @@ class CopyrightTeacherSkill(TeacherSkill):
                 return work
         return "song" if self._found(said, "video") else "picture"
 
-    def _answer(self, lines, conf, eid, drawing=None) -> Answer:
+    def _as_answer(self, lines, conf, eid, drawing=None) -> Answer:
         """An answer (teacher-core's Answer), a line on the board for each part
         – the rule, where it applies, "not legal advice" – and "shall we
         practise it?" afterwards (teacher-core's then_lesson)."""
@@ -334,13 +334,13 @@ class CopyrightTeacherSkill(TeacherSkill):
         r = self._teacher().renderer
         for kind, eid in ABOUT.items():
             if self._found(said, f"about_{kind}"):
-                return self._answer(self.about(kind, r), CONF_ABOUT, eid)
+                return self._as_answer(self.about(kind, r), CONF_ABOUT, eid)
         compat = self.compat_in(said)
         if compat:
             p = self.engines["compatibility"].problem(*compat)
             # the reason starts with yes or no itself
             lines = [r.pair("step_" + s.key, s.data) for s in p.steps[1:]]
-            return self._answer(lines + [r.pair("qa_not_advice")], CONF_MAY_I, "compatibility", p.drawing)
+            return self._as_answer(lines + [r.pair("qa_not_advice")], CONF_MAY_I, "compatibility", p.drawing)
         lic = self.license_in(said)
         if lic:
             work = self.work_in(said)
@@ -354,7 +354,7 @@ class CopyrightTeacherSkill(TeacherSkill):
                 p = self.engines["may_i"].problem(work, lic, "class_blog")
                 lines = [r.pair("step_means_" + lic), r.pair("step_" + p.steps[-1].key, p.steps[-1].data)]
             # the licence's marks (BY, NC, SA …) beside the text
-            return self._answer(lines, CONF_MAY_I, "may_i", {"license": lic, "work": work})
+            return self._as_answer(lines, CONF_MAY_I, "may_i", {"license": lic, "work": work})
         return None
 
     def about(self, kind: str, r) -> list:

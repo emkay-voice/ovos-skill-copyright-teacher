@@ -514,7 +514,7 @@ COUNTRIES = {
 }
 SKILL = {
     "name": "Professeur de droit d'auteur",
-    "description": "Un professeur patient du droit d'auteur, des licences et du logiciel libre : à qui appartient ce qu'on fait, puis-je l'utiliser, domaine public, Creative Commons, gratuit ou libre – et chaque réponse dit où elle s'applique.",
+    "description": "Un professeur patient du droit d'auteur, des licences et du logiciel libre : à qui appartient ce qu'on fait, puis-je l'utiliser, domaine public, Creative Commons, gratuit ou libre – et chaque réponse dit où elle s'applique. Les textes n'ont pas encore été relus par des professionnels.",
     "examples": ["Apprends-moi le droit d'auteur", "C'est quoi le domaine public ?", "Combien de temps dure le droit d'auteur ?", "C'est quoi le copyleft ?", "De quoi es-tu fait ?"],
 }
 PANEL = {

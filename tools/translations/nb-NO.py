@@ -513,7 +513,7 @@ COUNTRIES = {
 }
 SKILL = {
     "name": "Opphavsrettslærer",
-    "description": "En tålmodig lærer i opphavsrett, lisenser og fri programvare: hvem eier det man lager, får jeg bruke det, public domain, Creative Commons og gratis eller fri – og svaret sier alltid hvor det gjelder.",
+    "description": "En tålmodig lærer i opphavsrett, lisenser og fri programvare: hvem eier det man lager, får jeg bruke det, public domain, Creative Commons og gratis eller fri – og svaret sier alltid hvor det gjelder. Tekstene er ennå ikke gjennomgått av fagfolk.",
     "examples": ["Lær meg om opphavsrett", "Hva er public domain?", "Hvor lenge varer opphavsretten?", "Hva er copyleft?", "Hva er du laget av?"],
 }
 PANEL = {
