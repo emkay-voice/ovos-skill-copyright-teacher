@@ -515,7 +515,7 @@ COUNTRIES = {
 }
 SKILL = {
     "name": "Insegnante di diritto d'autore",
-    "description": "Un insegnante paziente di diritto d'autore, licenze e software libero: di chi è quello che fai, posso usarlo, pubblico dominio, Creative Commons, gratis o libero – e ogni risposta dice dove vale.",
+    "description": "Un insegnante paziente di diritto d'autore, licenze e software libero: di chi è quello che fai, posso usarlo, pubblico dominio, Creative Commons, gratis o libero – e ogni risposta dice dove vale. I testi non sono ancora stati rivisti da professionisti.",
     "examples": ["Insegnami il diritto d'autore", "Cos'è il pubblico dominio?", "Quanto dura il diritto d'autore?", "Cos'è il copyleft?", "Di cosa sei fatto?"],
 }
 PANEL = {
